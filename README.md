@@ -158,72 +158,527 @@ flowchart TD
 
 </div>
 
+## 🏗️ Project Overview
+
+CartNova is a modern full-stack e-commerce web application developed to simplify online shopping through an intuitive interface, organized product management, and a reliable backend architecture.
+
+The platform is designed around three primary user roles: Customers, Staff, and Administrators. Each role has specific functionality and permissions to ensure an organized shopping and management experience.
+
+The application follows a frontend-backend architecture where the frontend communicates with backend REST APIs, while the backend handles business logic, authentication, data processing, and database operations.
+
+### 🎯 Project Objectives
+
+- Develop a complete online shopping platform with an easy-to-use interface.
+- Provide customers with a convenient product discovery and purchasing experience.
+- Implement secure user authentication and role-based authorization.
+- Enable efficient product, category, inventory, and order management.
+- Maintain organized and persistent application data using MySQL.
+- Build a scalable backend architecture using Java and Spring Boot.
+- Provide a responsive experience across desktop, tablet, and mobile devices.
+
+---
+
+## 🧩 Core Modules
+
+### 1. 🛍️ Product Discovery and Shopping
+
+The shopping module allows customers to explore available products and make informed purchasing decisions.
+
+- Browse products across different categories.
+- View detailed product information.
+- Search products by name and relevant keywords.
+- Filter products according to available criteria.
+- Sort products based on price and other attributes.
+- View product images, descriptions, and pricing.
+- Compare different products.
+- Access product reviews and ratings.
+
+### 2. 👤 User Authentication and Account Management
+
+The authentication module manages customer accounts and provides secure access to platform features.
+
+- New customer registration.
+- Existing customer login.
+- Secure password handling.
+- User profile management.
+- Authentication and session management.
+- Role-based access control.
+- Logout functionality.
+- Input validation and error handling.
+
+### 3. 🛒 Shopping Cart and Wishlist
+
+The cart and wishlist modules improve the overall shopping experience.
+
+**Shopping Cart**
+- Add products to the cart.
+- Remove products from the cart.
+- Update product quantities.
+- Calculate item totals.
+- Display the order subtotal.
+
+**Wishlist**
+- Save favourite products.
+- Remove products from the wishlist.
+- Manage saved items.
+- Move towards purchasing saved products.
+
+### 4. 💳 Checkout and Order Management
+
+The checkout module manages the purchasing workflow.
+
+- Review selected products.
+- Verify quantities and pricing.
+- Manage delivery address information.
+- Calculate the order total.
+- Submit orders through the backend.
+- Store order information in the database.
+- View previous orders.
+- Track order status according to implemented functionality.
+
+Payment gateway integration is planned as a future enhancement.
+
+### 5. ⭐ Product Reviews and Ratings
+
+The review module allows customers to share their product experiences.
+
+- Submit product reviews.
+- Provide product ratings.
+- Display available customer feedback.
+- Validate review submissions.
+- Manage inappropriate or invalid reviews through authorized administration.
+
+### 6. 🛠️ Admin Dashboard
+
+The administration module provides centralized management of the e-commerce platform.
+
+- View dashboard statistics.
+- Manage products and product information.
+- Add, update, and remove categories.
+- Manage customer accounts.
+- Manage staff accounts and permissions.
+- View and manage customer orders.
+- Manage product reviews.
+- Monitor inventory information.
+- Access administrative operations through protected endpoints.
+
+### 7. 👨‍💼 Staff Management
+
+The staff module supports authorized operational activities.
+
+- Dedicated staff authentication.
+- Role-based permissions.
+- Access to assigned management functions.
+- Authorized product and inventory operations.
+- Order management according to assigned permissions.
+
+---
+
+## 🏛️ System Architecture
+
+CartNova follows a layered full-stack architecture.
+
+```text
+             CUSTOMER / ADMIN / STAFF
+                       |
+                       v
+              FRONTEND APPLICATION
+                HTML / CSS / JS
+                       |
+                       v
+                  REST APIs
+                       |
+                       v
+              SPRING BOOT BACKEND
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      CONTROLLER     SERVICE     SECURITY
+          |            |            |
+          +------------+------------+
+                       |
+                       v
+               SPRING DATA JPA
+                       |
+                       v
+                  HIBERNATE
+                       |
+                       v
+                MYSQL DATABASE
+```
+
+### Architecture Responsibilities
+
+| Layer | Responsibility |
+|---|---|
+| Frontend | User interface and interactions |
+| Controller | Handles HTTP requests and responses |
+| Service | Contains application business logic |
+| Repository | Handles database operations |
+| Entity | Represents database structures |
+| DTO | Transfers structured application data |
+| Security | Handles authentication and authorization |
+| Database | Stores application information |
+
+---
+
+## 🧰 Technology Stack
+
+### Frontend Technologies
+
+- **HTML5:** Structures the website pages and content.
+- **CSS3:** Provides styling, responsive layouts, transitions, and animations.
+- **JavaScript:** Handles interactive functionality, form validation, and API communication.
+
+### Backend Technologies
+
+- **Java 21:** Core programming language for backend development.
+- **Spring Boot 3.x:** Framework for building REST APIs and backend services.
+- **Spring Web:** Handles HTTP requests and REST endpoints.
+- **Spring Data JPA:** Simplifies database access.
+- **Hibernate:** Object-relational mapping.
+- **Spring Security:** Authentication and access control.
+- **Maven:** Dependency management and project building.
+
+### Database
+
+- **MySQL:** Relational database for storing users, products, categories, carts, orders, reviews, and other application information.
+
+### Development and Testing Tools
+
+- Visual Studio Code
+- IntelliJ IDEA
+- Git and GitHub
+- Postman
+- Cursor / Codex
+- MySQL Workbench
+
+### Deployment Technologies
+
+- **Vercel:** Frontend hosting.
+- **Render:** Backend hosting through Docker.
+- **Docker:** Containerization and deployment environment.
+
+---
+
 ## ⚙️ Installation & Setup
 
-### 1. Clone Repository
+Follow these instructions to download, configure, and run CartNova locally.
+
+### 1. Prerequisites
+
+Before starting, ensure the following tools are installed:
+
+| Software | Requirement |
+|---|---|
+| Java JDK | 21 |
+| Maven | Compatible with the project |
+| MySQL Server | MySQL 8.x recommended |
+| Git | Latest stable version |
+| VS Code / IntelliJ IDEA | Latest stable version |
+| Web Browser | Chrome, Edge, or Firefox |
+
+Verify the installations:
+
+```bash
+java -version
+mvn -version
+git --version
+```
+
+### 2. Clone the Repository
+
+Clone the project from GitHub:
 
 ```bash
 git clone https://github.com/ayuzh98/CartNova.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd CartNova
 ```
 
-### 2. Frontend
+Open the project in VS Code:
 
-Open the `frontend` folder using VS Code and run `index.html` with Live Server.
+```bash
+code .
+```
 
-### 3. Backend
+### 3. Frontend Setup
 
-Requirements:
-- Java 21
-- Maven
-- MySQL
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Open the project using Visual Studio Code.
+
+Run the `index.html` file using the Live Server extension.
+
+Alternatively, use a local static web server to serve the frontend files.
+
+The frontend should now be accessible through your local browser.
+
+**Important:** If the frontend communicates with the backend, configure the API base URL to point to your local Spring Boot server.
+
+### 4. Backend Setup
+
+Navigate to the backend directory:
 
 ```bash
 cd cartnova-backend
+```
+
+Build the project and download the required Maven dependencies:
+
+```bash
 mvn clean install
+```
+
+Start the Spring Boot application:
+
+```bash
 mvn spring-boot:run
 ```
 
-### 4. Database
+By default, the backend can be accessed at:
 
-Create your MySQL database and configure the backend connection using environment variables.
+```text
+http://localhost:8080
+```
+
+The actual port depends on your application configuration.
+
+### 5. MySQL Database Configuration
+
+Start your MySQL server and create the database required by CartNova.
+
+Example:
+
+```sql
+CREATE DATABASE cartnova;
+```
+
+Configure the database connection through environment variables.
+
+Example `application.properties` configuration:
 
 ```properties
 spring.datasource.url=${DB_URL}
 spring.datasource.username=${DB_USERNAME}
 spring.datasource.password=${DB_PASSWORD}
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+server.port=${PORT:8080}
 ```
 
-Never upload real passwords or secret keys to GitHub.
+Example local environment variable values:
 
-## 🌐 Live Preview
+```text
+DB_URL=jdbc:mysql://localhost:3306/cartnova
+DB_USERNAME=your_mysql_username
+DB_PASSWORD=your_mysql_password
+```
+
+Make sure your actual configuration uses the same environment variable names.
+
+**Security Notice:** Never upload database passwords, JWT secrets, private API keys, or production credentials to GitHub.
+
+### 6. Docker Setup
+
+CartNova's backend can be packaged into a Docker container for consistent deployment.
+
+Check whether Docker is installed:
+
+```bash
+docker --version
+```
+
+Build the Docker image from the backend directory:
+
+```bash
+docker build -t cartnova-backend .
+```
+
+Run the container:
+
+```bash
+docker run -p 8080:8080 cartnova-backend
+```
+
+Configure the required database and security environment variables when running the container.
+
+The backend must have access to a running MySQL database to perform database-dependent operations.
+
+---
+
+## 🌐 Deployment Architecture
+
+CartNova uses a separated deployment architecture.
+
+| Component | Platform | Purpose |
+|---|---|---|
+| Frontend | Vercel | Website hosting |
+| Backend | Render | Spring Boot API hosting |
+| Database | MySQL hosting provider | Persistent data storage |
+| Containerization | Docker | Backend packaging |
+
+### Live Preview
 
 <div align="center">
 
 <a href="https://cartnova-rho.vercel.app/index.html">
-  <img src="https://img.shields.io/badge/Visit-CartNova%20Website-00BFFF?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/EXPLORE-CARTNOVA-00BFFF?style=for-the-badge&logo=vercel&logoColor=white" />
+</a>
+
+<p><a href="https://cartnova-rho.vercel.app/index.html">Visit the CartNova Website</a></p>
+
+<a href="https://github.com/ayuzh98/CartNova">
+  <img src="https://img.shields.io/badge/VIEW-SOURCE%20CODE-black?style=for-the-badge&logo=github" />
 </a>
 
 </div>
 
+### Deployment Workflow
+
+```text
+       GitHub Repository
+               |
+          +----+----+
+          |         |
+          v         v
+       Vercel     Render
+       Frontend   Backend
+          |         |
+          |         v
+          |       Docker
+          |         |
+          |         v
+          |      Spring Boot
+          |         |
+          +----+----+
+               |
+               v
+          REST API
+               |
+               v
+          MySQL Database
+```
+
+---
+
+## 🔐 Security and Reliability
+
+Security is an important part of CartNova's architecture.
+
+The application is designed to incorporate:
+
+- Password hashing instead of plain-text password storage.
+- Authentication for protected application features.
+- Role-based authorization for customer, staff, and administrator accounts.
+- Backend validation of incoming requests.
+- Centralized exception handling.
+- Protected administrative APIs.
+- Secure database configuration.
+- Environment-based management of sensitive credentials.
+- CORS configuration for frontend-backend communication.
+
+All security controls should be verified through actual implementation and testing before production use.
+
+---
+
+## 🧪 Testing and Quality Assurance
+
+Testing is essential to ensure that all major modules work correctly.
+
+The following areas should be verified:
+
+| Testing Area | Verification |
+|---|---|
+| Authentication | Registration, login, logout |
+| Authorization | Customer, staff, admin permissions |
+| Products | Listing, details, search, filtering |
+| Cart | Add, remove, update quantity |
+| Wishlist | Add and remove saved products |
+| Checkout | Order submission and validation |
+| Database | Data persistence and relationships |
+| APIs | Request and response validation |
+| Security | Unauthorized access prevention |
+| Responsive UI | Desktop, tablet, mobile |
+| Deployment | Frontend and backend connectivity |
+
+Only mark features as completed after successful testing.
+
+---
+
 ## 🚀 Future Enhancements
 
-- Online Payment Gateway
-- Advanced Product Recommendations
-- Real-Time Order Tracking
-- Email Notifications
-- Inventory Analytics
-- Enhanced Security
-- Automated Testing
+CartNova is designed with opportunities for further development and improvement.
+
+### Planned Features
+
+**1. Online Payment Integration**
+- Integrate a secure payment gateway.
+- Support different payment methods.
+- Improve payment verification and order confirmation.
+
+**2. Advanced Product Recommendations**
+- Suggest relevant products based on customer interests.
+- Implement personalized product recommendations.
+- Explore machine learning-based recommendation systems.
+
+**3. Real-Time Order Tracking**
+- Provide improved order status updates.
+- Introduce shipment tracking integration.
+- Display order progress to customers.
+
+**4. Email and Notification System**
+- Send order confirmation emails.
+- Provide account-related notifications.
+- Notify customers about order updates.
+
+**5. Advanced Inventory Management**
+- Monitor stock availability.
+- Introduce low-stock notifications.
+- Improve inventory reporting.
+
+**6. Analytics and Reporting**
+- Generate sales reports.
+- Analyze customer purchasing trends.
+- Display product performance statistics.
+- Improve administrative decision-making.
+
+**7. Performance and Security Improvements**
+- Optimize API response times.
+- Improve database query performance.
+- Expand automated testing.
+- Strengthen application security.
+
+---
 
 ## 👥 Development Team
 
-Developed collaboratively by a team of three members as a college project.
+CartNova is developed collaboratively by a team of three members as part of a college live project.
+
+The project involves frontend development, backend engineering, database management, integration, and deployment.
+
+**GitHub Repository:** [ayuzh98/CartNova](https://github.com/ayuzh98/CartNova)
+
+---
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00BFFF&center=true&vCenter=true&width=600&lines=Thank+You+for+Visiting+CartNova!;Built+for+Smart+and+Simple+Shopping+%F0%9F%9B%92" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00BFFF&center=true&vCenter=true&width=650&lines=Thank+You+for+Exploring+CartNova!;Built+for+Smart+and+Simple+Shopping+%F0%9F%9B%92;Innovation+Meets+Convenience." alt="CartNova Typing Animation" />
 
-**Made with ❤️ by Team CartNova**
+### 🛒 CartNova
+
+**Built for Smart and Simple Shopping.**
+
+Made with ❤️ by Team CartNova
 
 </div>
