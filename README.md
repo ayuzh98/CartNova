@@ -6,9 +6,14 @@
 
 </div>
 
+<br>
+
+</div>
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00BFFF&center=true&vCenter=true&width=700&lines=Welcome+to+CartNova;Smart+and+Simple+Shopping;Your+Modern+E-Commerce+Experience" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=55&duration=900&pause=250&color=00BFFF&center=true&vCenter=true&width=900&height=100&lines=CARTNOVA;CARTNOVA+%F0%9F%9B%92;WELCOME+TO+CARTNOVA" alt="CARTNOVA Animation" />
+
+</div>
 
 ### Built for Smart and Simple Shopping
 
