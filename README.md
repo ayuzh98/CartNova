@@ -222,6 +222,8 @@ CartNova/
 │   └── assets/
 │
 ├── cartnova-backend/
+│   ├── Dockerfile
+│   ├── .dockerignore
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/com/cartnova/
@@ -272,7 +274,7 @@ API documentation is available after startup:
 ### Prerequisites
 
 - Git
-- Java 25 (matching the project POM)
+- Java 21 (matching the project POM and Docker image)
 - Maven Wrapper (included)
 - MySQL 8.0 or later
 - VS Code with Live Server, or another static HTTP server
@@ -423,6 +425,8 @@ The live frontend link is hosted on Vercel, while the backend can be deployed on
 5. Set `USE_MOCK` appropriately for live API integration.
 6. Replace placeholder SEO domains in `sitemap.xml` and `robots.txt`.
 7. Add real frontend assets and configure an error fallback for remote product images.
+
+For a Render Docker deployment, set the root directory to `cartnova-backend` and leave the build and start commands blank. Spring Boot listens on Render's `PORT` environment variable (default `8080`). Use `/actuator/health` as the health check path; `/healthz` is not configured. Configure `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET` (at least 32 characters), and `ADMIN_PASSWORD` as service environment variables. Keep MySQL on a separate persistent database service; Render's free web instances do not provide persistent disks.
 
 Do not upload `.env` files or credentials to GitHub.
 
