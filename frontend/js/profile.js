@@ -222,11 +222,12 @@ const AuthPages = {
       const passwordInput = form.querySelector("#password");
       const email = emailInput.value.trim();
       const password = passwordInput.value;
+      const role = form.dataset.authRole || "CUSTOMER";
       let valid = true;
       if (!email) {
         this.setFieldError(form, "email", "Please enter your email address.");
         valid = false;
-      } else if (!this.isValidEmail(email)) {
+      } else if (role !== "ADMIN" && !this.isValidEmail(email)) {
         this.setFieldError(form, "email", "Enter a valid email address.");
         valid = false;
       }
@@ -236,7 +237,6 @@ const AuthPages = {
       }
       if (!valid) return;
 
-      const role = form.dataset.authRole || "CUSTOMER";
       const button = form.querySelector('[type="submit"]');
       this.setBusy(button, true, "Signing in...");
       try {

@@ -2,6 +2,9 @@ package com.cartnova.backend;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.cartnova.backend.config.AdminBootstrap;
+import com.cartnova.backend.entity.Role;
+import com.cartnova.backend.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -32,9 +35,14 @@ class ApiVerificationTest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private AdminBootstrap adminBootstrap;
+
     @Test
     void verifiesDatabaseBackedApisAndSecurity() throws Exception {
-        assertThat(passwordEncoder.matches("TestAdmin@123", passwordEncoder.encode("TestAdmin@123"))).isTrue();
         assertThat(passwordEncoder.encode("secret").startsWith("$2")).isTrue();
 
         mockMvc.perform(get("/api/health"))
@@ -171,11 +179,28 @@ class ApiVerificationTest {
         MvcResult adminLogin = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email":"admin@cartnova.local","password":"TestAdmin@123"}
+                                {"email":"ayush@2007","password":"ayush"}
                                 """))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.role").value("ADMIN"))
                 .andReturn();
         String adminToken = token(adminLogin);
+        var bootstrappedAdmin = userRepository.findByEmailIgnoreCase("ayush@2007").orElseThrow();
+        assertThat(bootstrappedAdmin.getRole()).isEqualTo(Role.ADMIN);
+        assertThat(bootstrappedAdmin.getPasswordHash()).startsWith("$2");
+        assertThat(passwordEncoder.matches("ayush", bootstrappedAdmin.getPasswordHash())).isTrue();
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"email":"ayush@2007","password":"incorrect"}
+                                """))
+                .andExpect(status().isUnauthorized());
+
+        adminBootstrap.run();
+        assertThat(userRepository.countByRole(Role.ADMIN)).isEqualTo(1);
+        assertThat(userRepository.findByEmailIgnoreCase("ayush@2007").orElseThrow().getId())
+                .isEqualTo(bootstrappedAdmin.getId());
 
         mockMvc.perform(post("/api/categories")
                         .header("Authorization", bearer(customerToken))

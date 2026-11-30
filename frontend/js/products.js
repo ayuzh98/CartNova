@@ -39,18 +39,12 @@ const HomePage = {
 
     if (categoryGrid) {
       categoryGrid.innerHTML = CartNovaData.categories
-        .map(
-          (c) => {
-            const productCount = CartNovaData.products.filter((product) => product.categoryId === c.id).length;
-            return `
+        .map((c) => `
           <a class="category-card" href="products.html?category=${c.id}">
             <div class="category-icon">${c.icon}</div>
             <h3>${c.name}</h3>
             <p>${c.description}</p>
-            <span class="category-count">${productCount} products</span>
-          </a>`;
-          }
-        )
+          </a>`)
         .join("");
     }
 

@@ -498,6 +498,73 @@ additionalCatalogRows.forEach((row, index) => {
   CartNovaData.products.push(product);
 });
 
+const expandedBrands = {
+  1: ["NovaCore", "Aether", "Orbit", "Mira", "Terra"],
+  2: ["Aero", "ByteCraft", "Northstar", "PixelForge", "Summit"],
+  3: ["SonicArc", "EchoLoop", "BeatBridge", "StudioWave", "SoundCurrent"],
+  4: ["PulseFit", "Tempo", "Northstar", "Orbit", "NovaWatch"],
+  5: ["UrbanFlex", "Thread & Co.", "NovaStride", "UrbanCraft", "Coast"],
+  6: ["CozyNest", "Nordic Living", "Clay & Co.", "Hearth", "CloudSoft"],
+  7: ["UrbanCraft", "FrameWorks", "Summit", "Sunward", "Paperfolk"],
+  8: ["PixelForge", "ArcadeOne", "Northstar", "NovaPlay", "ByteStation"]
+};
+const expandedNames = {
+  1: ["Edge 5G Phone", "Pro Camera Phone", "Compact Smartphone", "Power Max Phone", "Lite 5G Phone"],
+  2: ["Creator Laptop", "UltraSlim Laptop", "Business Notebook", "Gaming Laptop", "Student Laptop"],
+  3: ["Wireless Earbuds", "Studio Headphones", "Portable Speaker", "Sport Headset", "Bluetooth Speaker"],
+  4: ["Fitness Smartwatch", "Health Watch", "GPS Sports Watch", "Active Smartwatch", "Everyday Watch"],
+  5: ["Classic Jacket", "Casual Shirt", "Comfort Sneakers", "Everyday Bag", "Summer Collection"],
+  6: ["Cushion Set", "Table Lamp", "Decor Vase", "Soft Throw", "Storage Basket"],
+  7: ["Travel Organizer", "Desk Stand", "Insulated Bottle", "Polarized Sunglasses", "Leather Journal"],
+  8: ["Gaming Controller", "Mechanical Keyboard", "Gaming Mouse", "Gaming Headset", "Desk Mat"]
+};
+const expandedImages = {
+  1: ["photo-1511707171634-5f897ff02aa9", "photo-1592750475338-74b7b21085ab", "photo-1605236453806-6ff36851218e"],
+  2: ["photo-1496181133206-80ce9b88a853", "photo-1498050108023-c5249f4df085", "photo-1588872657578-7efd1f1555ed"],
+  3: ["photo-1505740420928-5e560c06d30e", "photo-1590658268037-6bf12165a8df", "photo-1484704849700-f032a568e944"],
+  4: ["photo-1523275335684-37898b6baf30", "photo-1524805444758-089113d48a6d", "photo-1434493789847-2f02dc6ca35d"],
+  5: ["photo-1515886657613-9f3515b0c78f", "photo-1551028719-00167b16eac5", "photo-1542291026-7eec264c27ff"],
+  6: ["photo-1493663284031-b7e3aefcae8e", "photo-1507473885765-e6ed057f782c", "photo-1584100936595-c0654b55a2e2"],
+  7: ["photo-1553062407-98eeb64c6a62", "photo-1526170375885-4d8ecf77b99f", "photo-1517841905240-472988babdf9"],
+  8: ["photo-1593305841991-05c297ba4575", "photo-1593508512255-86ab42a8e620", "photo-1612287230202-1ff1d85d1bdf"]
+};
+
+while (CartNovaData.products.length < 240) {
+  const sequence = CartNovaData.products.length;
+  const nextId = Math.max(...CartNovaData.products.map((product) => product.id)) + 1;
+  const categoryId = (sequence % 8) + 1;
+  const variant = Math.floor(sequence / 8);
+  const nameOption = expandedNames[categoryId][variant % expandedNames[categoryId].length];
+  const brand = expandedBrands[categoryId][variant % expandedBrands[categoryId].length];
+  const photoId = expandedImages[categoryId][variant % expandedImages[categoryId].length];
+  const price = 799 + ((sequence * 1379) % 62000);
+  const discount = 5 + ((sequence * 3) % 26);
+  const rating = 3.8 + ((sequence % 13) * 0.1);
+  const stock = 8 + ((sequence * 7) % 120);
+  const reviewCount = 12 + ((sequence * 19) % 480);
+
+  CartNovaData.products.push({
+    id: nextId,
+    categoryId,
+    name: `${brand} ${nameOption} ${100 + variant}`,
+    brand,
+    price,
+    originalPrice: price,
+    discount,
+    rating: Number(rating.toFixed(1)),
+    reviewCount,
+    stock,
+    availability: "In stock",
+    tags: [...categoryTags[categoryId], brand.toLowerCase().replace(/\s+/g, "-")],
+    image: imageUrl(photoId),
+    description: `A dependable ${nameOption.toLowerCase()} from ${brand}, selected for everyday use, strong value, and a clean CartNova experience.`,
+    featured: sequence % 9 === 0,
+    trending: sequence % 5 === 0,
+    popularity: reviewCount * rating,
+    createdAt: `2026-${String(1 + (sequence % 11)).padStart(2, "0")}-${String(1 + (sequence % 28)).padStart(2, "0")}`
+  });
+}
+
 function getCategoryById(id) {
   return CartNovaData.categories.find((c) => c.id === Number(id)) ||
     CartNovaData.legacyCategories.find((c) => c.id === Number(id));

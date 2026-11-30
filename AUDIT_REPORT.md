@@ -1,114 +1,355 @@
-# CartNova Technical Audit Report
+# CartNova Complete Website Readiness Audit
 
-**Date:** 2026-11-30  
-**Scope:** Frontend, Spring backend, REST APIs, persistence mappings/migrations, security, and available automated tests.  
-**Database safety:** All API tests used an isolated in-memory H2 database. No MySQL instance or production data was accessed; no destructive SQL was run.
+**Audit date:** 2026-11-30
+**Audit scope:** Frontend, Spring backend, MySQL configuration, migrations, security, dependencies, and executable smoke tests
 
-## 1. Project Overview
+## Final Verdict
 
-| Area | Status |
-|---|---|
-| Frontend | Partially functional. Authentication and selected admin screens call the API, but the storefront still uses sample catalog data and localStorage for cart, wishlist, checkout, orders, and several profile fields. |
-| Backend | Java 25 with Spring Boot 4.1.1. REST endpoints, validation, BCrypt, JWT authentication, role checks, service-level transactions, and Flyway migrations are present. |
-| Database | MySQL schema and migrations are defined. Runtime uses `ddl-auto=validate`; actual MySQL migration/constraint behavior was not verified. |
-| Integration | Partial, not end-to-end. Several customer-facing screens do not use the backend APIs that already exist. |
+**NOT READY — FAIL for complete full-stack operation**
 
-## 2. Issues Found
+CartNova has a substantial frontend and a compilable backend. Its backend API is executable against an isolated test database and the automated test suite passes. However, the site is not a complete integrated full-stack application:
 
-| Issue | File/Class | Severity | Status |
-|---|---|---:|---|
-| Placeholder `ONLINE` checkout could be recorded as paid without a payment provider or server-side verification. | [OrderService.java](./cartnova-backend/src/main/java/com/cartnova/backend/service/OrderService.java), [checkout.html](./frontend/checkout.html), [checkout.js](./frontend/js/checkout.js) | High | Fixed: online checkout now returns 400, the UI option is disabled, and the local demo path cannot mark it paid. No payment provider exists. |
-| Admin could skip/reverse fulfillment states and cancel shipped orders, potentially restoring stock after dispatch. | [OrderService.java](./cartnova-backend/src/main/java/com/cartnova/backend/service/OrderService.java) | High | Fixed: status transitions must advance one step; cancellation is limited to PLACED/CONFIRMED; repeated cancellation does not restore stock twice. |
-| Storefront catalog still uses hardcoded `CartNovaData`; `USE_MOCK` is true; cart, wishlist, checkout, and order history are localStorage-backed. Customer orders and cart changes therefore are not persisted to the backend. | [api.js](./frontend/js/api.js), [data.js](./frontend/js/data.js), [products.js](./frontend/js/products.js), [cart.js](./frontend/js/cart.js), [checkout.js](./frontend/js/checkout.js), [orders.js](./frontend/js/orders.js) | High | Open. This audit did not attempt a broad frontend migration without frontend test tooling. |
-| Admin product management also edits a localStorage overlay instead of using the product CRUD API. | [admin.js](./frontend/js/admin.js) | High | Open. |
-| Customer cancellation is implemented only against localStorage; there is no customer-facing cancellation endpoint. | [orders.js](./frontend/js/orders.js), [OrderController.java](./cartnova-backend/src/main/java/com/cartnova/backend/controller/OrderController.java) | High | Open. Admin status changes are protected and now enforce the transition rules. |
-| Frontend checkout shipping calculation (₹49 under ₹999) does not match backend checkout (zero shipping). The frontend currently computes its own totals, so displayed/order totals can differ from backend totals. | [cart.js](./frontend/js/cart.js), [OrderService.java](./cartnova-backend/src/main/java/com/cartnova/backend/service/OrderService.java) | Medium | Open; reconcile pricing rules during frontend/API integration. |
-| Staff login and forgot-password pages have no corresponding staff/password-reset API implementation. | [staff-login.html](./frontend/staff-login.html), [forgot-password.html](./frontend/forgot-password.html), backend controllers | Medium | Open; report as unavailable, not tested. |
-| MySQL-specific Flyway migrations and constraints were not executed; tests disable Flyway and use H2 `create-drop`. | [application.properties](./cartnova-backend/src/main/resources/application.properties), [application.properties](./cartnova-backend/src/test/resources/application.properties) | Medium | Unverified. Requires a disposable MySQL test instance before staging. |
-| Product paging serializes Spring `PageImpl` directly; test output warns that its JSON structure is not guaranteed stable. | [ProductController.java](./cartnova-backend/src/main/java/com/cartnova/backend/controller/ProductController.java) | Low | Open. |
+- The storefront still uses localStorage and hardcoded sample data.
+- Live MySQL credentials and a JWT secret are not configured.
+- The live backend could not be tested with MySQL.
+- No live MySQL migration was executed.
+- Review, payment-provider, password-reset, newsletter, and staff functionality are absent or incomplete.
+- Deployment manifests and repository-level `.gitignore`/environment configuration are missing.
 
-## 3. API Testing Report
+**Readiness score: not 100% ready.**
 
-The following results are from `ApiVerificationTest` using MockMvc and H2, not from a live MySQL-backed application.
+## Status Summary
 
-| Endpoint | Method | Result | HTTP status |
+| Component | Status | Issue | Recommended Fix |
 |---|---|---|---|
-| `/api/health`, `/actuator/health` | GET | Health responses verified | 200 |
-| `/api/auth/register` | POST | Customer registration; forged `role=ADMIN` ignored; duplicate and invalid input checked | 201 / 409 / 400 |
-| `/api/auth/login` | POST | Valid login and invalid credentials checked | 200 / 401 |
-| `/api/auth/me` | GET, PATCH | Current user and profile update checked | 200 |
-| `/api/auth/password` | POST | Incorrect and correct current password checked | 400 / 204 |
-| `/api/products`, `/api/products/{id}` | GET | List, search, found and missing product checked | 200 / 404 |
-| `/api/products`, `/api/products/{id}` | POST, PUT, DELETE | Admin create/update/soft-delete checked | 201 / 200 / 204 |
-| `/api/categories`, `/api/categories/{id}` | GET | List, found and missing category checked | 200 / 404 |
-| `/api/categories`, `/api/categories/{id}` | POST, PUT, DELETE | Admin create/update/soft-delete checked | 201 / 200 / 204 |
-| `/api/cart`, `/api/cart/items`, `/api/cart/items/{itemId}` | GET, POST, PUT | Authentication, add, update, and totals checked | 401 / 200 |
-| `/api/wishlist`, `/api/wishlist/{productId}` | GET, POST, DELETE | List/add/remove and duplicate add checked | 200 / 201 / 409 |
-| `/api/compare`, `/api/compare/{productId}` | GET, POST, DELETE | List/add/remove/clear and duplicate add checked | 200 / 201 / 409 / 204 |
-| `/api/addresses`, `/api/addresses/{id}` | GET, POST, PUT | Create/list/update and cross-user ownership check | 200 / 201 / 404 |
-| `/api/checkout` | POST | COD checkout and unavailable online payment checked; rejected online checkout leaves cart intact | 201 / 400 |
-| `/api/orders`, `/api/orders/{id}`, `/api/orders/{id}/tracking` | GET | History, owner access, cross-user access, tracking checked | 200 / 404 |
-| `/api/admin/dashboard`, `/api/admin/users`, `/api/admin/orders` | GET | Anonymous/customer/admin access checked | 401 / 403 / 200 |
-| `/api/admin/users/{id}` | PATCH | Admin disable and subsequent token rejection checked | 200 / 401 |
-| `/api/admin/orders/{id}/status` | PATCH | Valid progression, invalid skip, cancel, no-op repeat, reopening, and shipped-order cancellation checked | 200 / 409 |
+| Project structure | WARNING | Source structure is complete, but backend build output is tracked/present and assets folder is empty | Clean build output and add real local assets or stable image/documentation policy |
+| HTML pages | PASS | 22 HTML pages found and locally served successfully | Continue using a local HTTP server; do not use `file://` |
+| CSS | PASS | 3 stylesheet files are present | Keep responsive and admin styles separate as currently structured |
+| JavaScript | PASS | 12 JavaScript files are present | Complete API migration and remove mock/local-only modules |
+| Local assets | WARNING | `frontend/assets` exists but contains no files | Add application images/icons or document remote-image fallback behavior |
+| Navigation | WARNING | Some footer/social/help links use `#` | Replace placeholders with real pages or links |
+| Frontend API integration | FAIL | `USE_MOCK` is true and cart, wishlist, checkout, and orders use localStorage | Implement authenticated calls to the backend and remove fake persistence |
+| Backend build | PASS | Java 25, Maven Wrapper 3.9.16, and Spring Boot 4.1.1 compile successfully | Align documentation/runtime to a stable supported JDK; Java 21 is requested but Java 25 is currently installed |
+| Backend live smoke test | PASS | Backend started with H2 test profile and health endpoints returned 200 | Use H2 only for local/test verification |
+| Backend entities/services | PASS | Controllers, services, repositories, entities, and exception handling exist | Add missing business domains where required |
+| Authentication | PASS | Registration, login, JWT, BCrypt, and protected routes passed backend tests | Configure strong production secrets |
+| Authorization | PASS | ADMIN role restrictions and unauthorized 401/admin 403 behavior are implemented | Add STAFF role only if staff functionality is required |
+| CORS | PASS | Explicit origin allowlist is configured | Add the actual deployed frontend origins |
+| MySQL | WARNING | MySQL 8.0 service is running, but credentials were not configured or exposed | Configure disposable/test credentials and verify connectivity |
+| Database migrations | NOT TESTED | Flyway migrations exist but were not executed against MySQL | Run migrations against a disposable MySQL database |
+| Seed catalog | NOT TESTED | 6 categories and 22 products are present in migration V7 | Verify real seed data after live MySQL migration |
+| Review system | MISSING | No review entity, repository, migration, controller, or API | Implement only if reviews are an actual requirement |
+| Payment system | FAIL | Online checkout is intentionally rejected and no payment provider exists | Integrate a real provider and verify server-side payment callbacks |
+| Staff system | MISSING | Staff pages exist but no STAFF role or staff backend APIs exist | Implement staff role/API or remove staff portals |
+| Password reset | MISSING | Forgot-password UI exists but no reset endpoints or secure token flow exist | Implement backend reset flow or remove the UI |
+| Admin products/categories | FAIL | Product management uses localStorage instead of backend CRUD | Connect admin product UI to existing APIs |
+| Customer checkout | FAIL | Checkout creates localStorage orders, not database-backed orders | Use `/api/checkout` with the live cart |
+| Customer orders | FAIL | Order history/cancellation use localStorage | Call `/api/orders` and implement secure cancellation |
+| Cart/wishlist/compare | FAIL | Guest/logged-in cart and wishlist remain browser-only | Connect to cart and wishlist APIs; compare API exists but frontend remains local |
+| Profile | WARNING | Profile fields call the backend, but address/order portions remain local | Add address persistence and backend order-history integration |
+| Search/filter/sort | WARNING | UI is implemented from sample catalog data | Add backend calls and pagination to the listing UI |
+| SEO/deployment | WARNING | Placeholder production domain remains in sitemap/robots | Replace placeholders and add canonical URLs |
+| Deployment configuration | MISSING | No Vercel, Railway, Docker, or production process configuration found | Add platform configuration and environment-variable documentation |
+| Environment configuration | FAIL | Required variables are absent from the current environment | Configure DB, JWT, CORS, and admin variables securely |
+| Node.js tooling | MISSING | Node/npm and package manifest are absent | Node is not required for this static frontend; add it only if tooling/building is introduced |
 
-**Not covered by the automated test:** deleting individual cart items, clearing a cart, deleting addresses, admin order detail GET, expiry of JWTs, live CORS/browser behavior, and requests against a real MySQL server.
+## A. Files and folders present
 
-## 4. Database Audit
+### Frontend
 
-- **Tables present in migrations:** `users`, `categories`, `products`, `carts`, `cart_items`, `wishlist_items`, `comparison_items`, `addresses`, `orders`, and `order_items`.
-- **Constraints reviewed:** unique user email, one cart per user, unique cart/product and user/product pairs, order public ID, product stock/price checks, positive cart/order item quantities, and foreign keys.
-- **Relationships reviewed:** user-to-cart/address/order; category-to-product; cart-to-cart-item; product-to-cart/wishlist/comparison; order-to-user/order-item; optional order-item-to-product.
-- **History preservation:** product/category deletion in services is soft deletion. Order-item product FK uses `ON DELETE SET NULL` while retaining product name and purchase price. Orders reference users without cascade deletion; address and wishlist/comparison rows cascade with user deletion.
-- **Actual MySQL verification:** Not performed. Test profile disables Flyway and uses generated H2 schema, so this does not prove that the migration SQL applies cleanly to the configured MySQL version.
+- 22 HTML pages, including store, authentication, profile, cart, wishlist, compare, checkout, order, and admin pages.
+- 3 CSS files: [style.css](/D:/Downloads/CartNova/frontend/css/style.css), [responsive.css](/D:/Downloads/CartNova/frontend/css/responsive.css), and [admin.css](/D:/Downloads/CartNova/frontend/css/admin.css).
+- 12 JavaScript modules.
+- Static server smoke test served [index.html](/D:/Downloads/CartNova/frontend/index.html) and [api.js](/D:/Downloads/CartNova/frontend/js/api.js) successfully on port 5500.
+- Local asset directory exists, but no files are currently present.
+- Product/catalog images use remote Unsplash URLs.
 
-## 5. Security Audit
+### Backend
 
-- Passwords are encoded with BCrypt; registration always creates a `CUSTOMER`, including when the request contains a forged role.
-- JWTs are signed, have an expiry, require a configured secret of at least 32 characters, and the filter reloads enabled users and roles from the database.
-- Admin routes require `ADMIN`; customer ownership checks return not-found for another user's addresses/orders. Invalid bearer token and unauthenticated protected-route behavior were tested.
-- CSRF is disabled with stateless bearer-token auth; CORS is origin-allowlisted. Error responses hide unexpected internal exceptions while server logs retain details.
-- **Not verified:** expired-token behavior, browser CORS, deployment secret/environment configuration, rate limiting, password-reset security, and production MySQL grants. No payment gateway or payment-verification implementation exists.
-- Default datasource/admin values in `application.properties` are development fallbacks; production must explicitly provide secure environment values and must not use a root DB account.
+- Maven wrapper and POM.
+- Java package structure under `com.cartnova` with application entry point, controllers, services, repositories, entities, DTOs, security, configuration, and exceptions.
+- JPA entities cover users, categories, products, carts, cart items, wishlist items, comparison items, addresses, orders, and order items.
+- Flyway migrations V1 through V7 cover the existing database domains.
+- Test classes cover application startup, API behavior, and MySQL URL normalization.
 
-## 6. Integration Testing
+### Deployment and repository
 
-- Authentication and selected admin dashboard/order/user screens call live API endpoints.
-- Homepage/product list/product details still use bundled sample catalog data.
-- Cart, wishlist, customer checkout/order history/cancellation, and parts of profile/address handling remain localStorage-only.
-- Admin product listing/editing is localStorage-backed; it does not persist product CRUD through the backend.
-- The front and backend shipping totals differ. No browser-based journey or live data-persistence test was run.
+- Backend `.gitignore` exists.
+- Root repository `.gitignore` is missing.
+- No `.env`, environment template, Dockerfile, docker-compose file, Vercel configuration, or Railway configuration is present.
 
-## 7. Automated Test Results
+## B. Missing files and materials
 
-| Suite | Total | Passed | Failed | Skipped |
-|---|---:|---:|---:|---:|
-| Maven test suite | 3 | 3 | 0 | 0 |
+1. **Real frontend asset files**
+   - `frontend/assets` contains no images or icons.
+   - Browser rendering depends on remote image URLs and remote Google Fonts.
 
-Command: `.\mvnw.cmd test -q` from `cartnova-backend`, on Java 25.0.4. The tests use in-memory H2.
+2. **Backend runtime environment variables**
+   - `JWT_SECRET`
+   - `DB_URL`
+   - `DB_USERNAME`
+   - `DB_PASSWORD`
+   - `ADMIN_PASSWORD`
+   - Optional deployment overrides for `CORS_ORIGINS` and `PORT`
 
-Frontend syntax/browser tests were **not run**: Node.js is unavailable in the environment, and no frontend test/package manifest was found.
+3. **Production deployment configuration**
+   - Vercel configuration.
+   - Railway configuration or process command.
+   - Production API URL configuration.
+   - Public deployment domain for sitemap and canonical URLs.
 
-## 8. Files Modified
+4. **Missing business features**
+   - Product review entity/API/UI.
+   - Real payment integration.
+   - Customer cancellation API.
+   - Forgot-password/reset API.
+   - Staff role and authorization.
+   - Backend newsletter storage.
 
-- [OrderService.java](./cartnova-backend/src/main/java/com/cartnova/backend/service/OrderService.java) — reject unavailable online checkout; constrain order status transitions and cancellation.
-- [ApiVerificationTest.java](./cartnova-backend/src/test/java/com/cartnova/backend/ApiVerificationTest.java) — cover payment rejection, cart preservation, valid/invalid transitions, and stock restoration.
-- [checkout.html](./frontend/checkout.html) — disable the placeholder online payment option and explain why.
-- [checkout.js](./frontend/js/checkout.js) — prevent demo checkout from presenting an unpaid method as paid.
+5. **Missing repository configuration**
+   - Root `.gitignore`.
+   - Tracked build output should be cleaned and ignored.
 
-The Java target is already set to 25 in [pom.xml](./cartnova-backend/pom.xml) from the preceding runtime-upgrade task.
+## C. Frontend status
 
-## 9. Remaining Issues
+| Area | Status | Evidence |
+|---|---|---|
+| Static page loading | PASS | Port 5500 served key HTML and JavaScript files with HTTP 200 |
+| Responsive styles | PASS | Separate responsive stylesheet exists |
+| Navigation | WARNING | Core links exist; placeholders such as `href="#"` remain for social/help/legal links |
+| Authentication UI | WARNING | Login/register/profile-password operations call the backend; mock/session fallback and browser snapshots remain |
+| Customer catalog | FAIL | Homepage/list/details use `CartNovaData` sample data |
+| Cart | FAIL | Browser localStorage is the source of truth |
+| Wishlist | FAIL | Browser localStorage is the source of truth |
+| Compare | FAIL | Browser localStorage is the source of truth |
+| Checkout | FAIL | Creates simulated local orders and rejects online payment |
+| Order history | FAIL | Reads browser localStorage and does not call `/api/orders` |
+| Profile | WARNING | Name/phone/password APIs exist, but address storage is partly browser-only |
+| Admin dashboard/orders/users | WARNING | Authentication, dashboard, and order/user APIs are implemented; product UI is not |
+| Admin product CRUD | FAIL | Uses localStorage overlay and hardcoded catalog records |
+| Staff login | FAIL | UI exists but backend has no STAFF role/API |
+| Forgot password | FAIL | UI exists but no reset flow exists |
+| Image fallbacks | WARNING | No verified local fallback assets; remote image failures have no stable local fallback |
+| Console/browser testing | NOT TESTED | No browser automation or Node test tooling was available |
 
-1. Connect the storefront catalog, cart, wishlist, checkout, customer orders, and profile/address screens to the existing backend APIs; remove sample/localStorage substitutes where persistent data is expected.
-2. Connect admin product and category management to secured backend CRUD endpoints.
-3. Implement a customer cancellation endpoint with the same backend state rules, or remove the local-only cancellation affordance.
-4. Add staff authorization/API support and password reset only if those features are required; the current UI alone does not provide these capabilities.
-5. Add a real payment provider and server-side payment verification before enabling online checkout.
-6. Align shipping, discount, tax, and total calculations between browser and backend.
-7. Run Flyway and end-to-end tests against a disposable MySQL instance and add browser tests once tooling is available.
-8. Consider a stable DTO representation for product page responses.
+## D. Backend status
 
-## 10. Final Project Status
+| Area | Status | Evidence |
+|---|---|---|
+| Java compilation | PASS | Maven tests compile and run on Java 25.0.4 |
+| Maven Wrapper | PASS | Maven 3.9.16 works |
+| Spring startup with test profile | PASS | Backend started on port 8080 with H2 |
+| REST endpoints | PASS | Controllers and DTO validation are present |
+| Health endpoints | PASS | `/api/health` and `/actuator/health` returned 200 |
+| Swagger | PASS | OpenAPI JSON and Swagger UI were returned |
+| Authentication | PASS | Live registration returned a JWT; BCrypt was used |
+| Protected API authorization | PASS | Anonymous `/api/cart` and `/api/admin/dashboard` returned 401 |
+| Admin authorization | PASS | `ADMIN` role enforcement exists |
+| Staff authorization | MISSING | No STAFF role is implemented |
+| Validation | PASS | Jakarta validation and global exception handling exist |
+| SQL/XSS controls | WARNING | JPA parameterization mitigates SQL injection; browser HTML escaping should be retested under live rendering |
+| Online payments | FAIL | `ONLINE` is intentionally rejected |
+| Product review | MISSING | No review domain exists |
+| Customer cancellation | MISSING | No secure customer cancellation API exists |
 
-**Partially functional.** The backend's tested API workflows pass against H2, but the customer storefront is not functionally integrated end-to-end with the database. CartNova is **not ready for staging** until the frontend/API gaps are addressed and migrations and user journeys are verified against an isolated MySQL environment. This report does not claim production readiness.
+## E. Database status
+
+| Area | Status | Evidence |
+|---|---|---|
+| MySQL installation | PASS | MySQL 8.0 executable and `MySQL80` service exist |
+| MySQL service | PASS | Service state is running |
+| MySQL credentials | FAIL | No DB credentials are configured in environment |
+| Root login smoke test | NOT TESTED | Root access requires a password and no password was supplied |
+| Database/schema creation | NOT TESTED | Flyway MySQL migrations were not executed |
+| Migration V1-V7 | NOT TESTED | SQL files exist but live application of constraints was not verified |
+| JPA/Hibernate mappings | PASS | Test application created the H2 entity model successfully |
+| Tables/relationships | WARNING | Mappings and migration SQL define users, catalog, cart, wishlist, compare, address, orders, and items |
+| Seed data | NOT TESTED | Migration V7 adds categories and products; live MySQL rows were not checked |
+| Reviews table | MISSING | No review table or entity |
+| Payment table/provider record | MISSING | Payment fields exist in orders; no provider transaction model exists |
+
+## F. Dependencies and configuration status
+
+- Java 25.0.4 is installed. The requested Java 21 runtime is **not** the installed runtime, but Java 25 is used successfully for tests. Add a project-compatible JDK version policy in documentation.
+- Maven Wrapper is available.
+- Spring Boot 4.1.1 dependencies are resolved.
+- H2 is test-scoped and exists only for tests.
+- MySQL Connector/J and Flyway MySQL are present.
+- JWT dependencies and Spring Security are present.
+- Node/npm are absent; they are not required for the current static HTML/JS/CSS site.
+- `.env` files are absent.
+- The frontend API URL is hardcoded to `http://localhost:8080/api`.
+- The frontend's live `USE_MOCK` mode is enabled.
+- CORS includes localhost origins and the existing Vercel origin placeholder/configured origin.
+
+Required local backend startup variables:
+
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `JWT_SECRET` — at least 32 characters
+- `ADMIN_PASSWORD`
+
+Do not commit values or secrets to source control.
+
+## G. API connectivity status
+
+Live evidence using the H2 test profile:
+
+- Registration endpoint: PASS.
+- Registration returned the `CUSTOMER` role and a JWT expiry.
+- Authenticated empty cart: PASS.
+- Public product search: PASS; H2 returned an empty page.
+- `/api/health`: PASS, HTTP 200.
+- `/actuator/health`: PASS, HTTP 200.
+- `/api/cart` without JWT: PASS enforcement, HTTP 401.
+- `/api/admin/dashboard` without JWT: PASS enforcement, HTTP 401.
+- Frontend-to-backend live behavior: FAIL because `USE_MOCK` remains true and key domain modules still use localStorage.
+- Real MySQL connectivity: NOT TESTED.
+- Real browser CORS journey: NOT TESTED.
+
+## H. Security issues
+
+| Issue | Status | Recommended Fix |
+|---|---|---|
+| Missing JWT secret | FAIL | Configure a strong environment-based secret |
+| Missing database credentials | FAIL | Configure a least-privilege application user, not root |
+| Password storage | PASS | BCrypt password hashes are implemented |
+| Unauthorized API access | PASS | JWT filter and route authorization are active |
+| Role enforcement | PASS | `/api/admin/**` is restricted to ADMIN |
+| SQL injection | PASS/WARNING | JPA repositories and bound parameters reduce risk; live MySQL audit is still required |
+| XSS | WARNING | UI uses escape helpers, but browser automation should verify dynamic output |
+| Public Swagger endpoints | WARNING | Disable Swagger in production if API documentation is not public |
+| Online checkout | FAIL | Online method must not be enabled until provider verification exists |
+| Password reset | MISSING | Implement signed/expiring reset tokens with secure delivery |
+| CSRF | PASS/WARNING | Disabled appropriately for stateless bearer-token APIs; browser setup must avoid alternative session assumptions |
+
+## I. Functionality testing results
+
+Evidence-backed results:
+
+- **Backend automated suite:** PASS, 3 suites passed in the latest run.
+- **Live registration:** PASS against H2.
+- **Live authenticated cart retrieval:** PASS against H2.
+- **Live public product search:** PASS against H2.
+- **Live unauthorized cart/admin access:** PASS.
+- **Real MySQL migration:** NOT TESTED.
+- **Home catalog:** NOT LIVE; sample catalog data.
+- **Product details:** NOT LIVE; sample catalog data.
+- **Register/login:** Backend PASS; frontend live integration is unverified because mock/local mode is present.
+- **Add to cart:** FAIL as database persistence.
+- **Wishlist:** FAIL as database persistence.
+- **Checkout/place order:** FAIL as database persistence.
+- **Order history:** FAIL as database persistence.
+- **Customer cancellation:** FAIL as database persistence/no customer API.
+- **Profile:** PARTIAL.
+- **Admin login/dashboard:** PARTIAL; live browser test not run.
+- **Admin products/categories:** FAIL.
+- **Admin orders/users:** PARTIAL implementation, browser test not run.
+- **Staff login/permissions:** FAIL/MISSING.
+- **Review submission:** MISSING.
+- **Search/filter/sorting:** PARTIAL UI/sample data only.
+- **Logout/session:** PARTIAL; browser token handling exists.
+
+## J. Instructions to run the complete website
+
+The only verified startup currently is the test-profile backend and static frontend. Complete MySQL/full-stack startup requires credentials.
+
+### 1. Verify MySQL
+
+Start the Windows MySQL service if needed:
+
+```powershell
+Start-Service MySQL80
+Get-Service MySQL80
+```
+
+Create a dedicated database/application user through MySQL administration; do not use or expose root credentials in application files.
+
+### 2. Configure backend environment variables
+
+Use PowerShell environment variables for the current session:
+
+```powershell
+$env:DB_URL="jdbc:mysql://localhost:3306/cartnova_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=UTC"
+$env:DB_USERNAME="<cartnova-user>"
+$env:DB_PASSWORD="<database-password>"
+$env:JWT_SECRET="<random-secret-of-at-least-32-characters>"
+$env:ADMIN_PASSWORD="<local-admin-password>"
+$env:CORS_ORIGINS="http://localhost:5500,http://127.0.0.1:5500"
+```
+
+Optional:
+
+```powershell
+$env:PORT="8080"
+$env:JWT_EXPIRATION_MS="86400000"
+$env:ADMIN_EMAIL="admin@cartnova.local"
+$env:ADMIN_NAME="CartNova Admin"
+```
+
+### 3. Start the backend
+
+```powershell
+cd D:\Downloads\CartNova\cartnova-backend
+.\mvnw.cmd spring-boot:run
+```
+
+Verify:
+
+```powershell
+Invoke-RestMethod http://localhost:8080/api/health
+Invoke-RestMethod http://localhost:8080/actuator/health
+```
+
+### 4. Start the frontend
+
+Node.js is not required:
+
+```powershell
+cd D:\Downloads\CartNova\frontend
+py -m http.server 5500
+```
+
+Open `http://localhost:5500/index.html`.
+
+### 5. Verified H2 backend smoke profile
+
+This profile uses test-only H2 data and does not test MySQL:
+
+```powershell
+cd D:\Downloads\CartNova\cartnova-backend
+.\mvnw.cmd spring-boot:run -Dspring-boot.run.useTestClasspath=true -Dspring-boot.run.profiles=test
+```
+
+### 6. Run tests
+
+```powershell
+cd D:\Downloads\CartNova\cartnova-backend
+.\mvnw.cmd test
+```
+
+## Final Readiness Conclusion
+
+CartNova is **not 100% ready** to run as a complete full-stack e-commerce website.
+
+Backend foundations, security, tests, Flyway definitions, and API structure are strong enough for continued development. Before declaring readiness, the project requires:
+
+1. Working MySQL credentials and a verified live migration.
+2. Frontend activation of the real API.
+3. Database-backed cart, wishlist, checkout, and order journeys.
+4. Removal or completion of all localStorage-only e-commerce operations.
+5. Admin product/category CRUD integration.
+6. Customer cancellation endpoint and UI integration.
+7. Real payment integration if online checkout is advertised.
+8. Staff, password-reset, and review implementations if those features are in scope.
+9. Deployment configuration and public-domain setup.
+10. Real browser, mobile, and MySQL end-to-end verification.
+
+## Admin Bootstrap Update
+
+- The configured bootstrap identity is `ayush@2007`; production startup creates it only when `ADMIN_PASSWORD` is supplied.
+- The bootstrap stores a BCrypt hash and skips creation if that identity already exists. It does not promote or overwrite an existing account.
+- The isolated H2 test profile verifies admin login, role, hashed password, invalid-password rejection, repeat-run idempotency, and customer denial of admin APIs.
+- No live MySQL account was created or changed during this audit because database credentials are not configured. Configure the environment and run the backend against the intended database to provision it there.
+- The requested development password is weak and must not be used in a deployed environment. Test credentials exist only in test resources and are not included in the frontend.

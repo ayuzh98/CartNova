@@ -111,7 +111,7 @@ const UI = {
           <nav class="nav-links" id="navLinks">
             <a href="${base}index.html" class="${active === "home" ? "active" : ""}">Home</a>
             <a href="${base}products.html" class="${active === "products" ? "active" : ""}">Products</a>
-            <a href="${base}products.html#categories" class="${active === "categories" ? "active" : ""}">Categories</a>
+            <a href="${base}index.html#categories" class="${active === "categories" ? "active" : ""}">Categories</a>
             ${adminLink}
             ${authLink}
           </nav>
@@ -160,7 +160,7 @@ const UI = {
               <summary>Shop</summary>
               <div class="footer-links">
                 <a href="${base}products.html">Shop Products</a>
-                <a href="${base}products.html#categories">Browse Categories</a>
+                <a href="${base}index.html#categories">Browse Categories</a>
                 <a href="${base}products.html?wishlist=1">Wishlist</a>
               </div>
             </details>
