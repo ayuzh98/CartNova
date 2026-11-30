@@ -1,4 +1,10 @@
-# 🛒 CartNova
+<div align="center">
+
+<h1>🛒 𝑪𝒂𝒓𝒕𝑵𝒐𝒗𝒂</h1>
+
+<p><i>Built for Smart and Simple Shopping</i></p>
+
+</div>
 
 <div align="center">
 
