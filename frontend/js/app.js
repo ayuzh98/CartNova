@@ -432,33 +432,6 @@ const UI = {
     setTimeout(() => modal.remove(), 180);
   },
 
-  initMotion() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const selector = "main > section, .section, .hero-content, .category-card, .product-card, .review-card, .details-layout, .details-info, .filters, .newsletter, .footer, .page-header, .cart-layout, .checkout-layout, .order-card, .auth-card";
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-    const observe = (root) => {
-      if (root.nodeType !== Node.ELEMENT_NODE) return;
-      const candidates = root.matches(selector) ? [root] : [];
-      candidates.push(...root.querySelectorAll(selector));
-      candidates.forEach((element, index) => {
-        if (element.classList.contains("motion-reveal")) return;
-        element.classList.add("motion-reveal");
-        element.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 45}ms`);
-        observer.observe(element);
-      });
-    };
-    observe(document.body);
-    new MutationObserver((records) => {
-      records.forEach((record) => record.addedNodes.forEach(observe));
-    }).observe(document.body, { childList: true, subtree: true });
-  }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -479,7 +452,6 @@ document.addEventListener("DOMContentLoaded", () => {
       /* keep seed data */
     }
   }
-  UI.initMotion();
   document.addEventListener("load", (event) => {
     if (event.target instanceof HTMLImageElement) event.target.classList.add("image-loaded");
   }, true);
