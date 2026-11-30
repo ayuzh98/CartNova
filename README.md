@@ -1,8 +1,9 @@
+
 <div align="center">
 
 <h1>🛒 𝑪𝒂𝒓𝒕𝑵𝒐𝒗𝒂</h1>
 
-<p><i>Built for Smart and Simple Shopping</i></p>
+<p><i>𝑩𝒖𝒊𝒍𝒕 𝒇𝒐𝒓 𝑺𝒎𝒂𝒓𝒕 𝒂𝒏𝒅 𝑺𝒊𝒎𝒑𝒍𝒆 𝑺𝒉𝒐𝒑𝒑𝒊𝒏𝒈</i></p>
 
 </div>
 
@@ -15,7 +16,7 @@
 
 </div>
 <div align="center">
-### Built for Smart and Simple Shopping
+  𝑩𝒖𝒊𝒍𝒕 𝒇𝒐𝒓 𝑺𝒎𝒂𝒓𝒕 𝒂𝒏𝒅 𝑺𝒊𝒎𝒑𝒍𝒆 𝑺𝒉𝒐𝒑𝒑𝒊𝒏𝒈
 
 A modern full-stack e-commerce shopping platform designed to deliver a smooth, secure, and user-friendly shopping experience.
 
