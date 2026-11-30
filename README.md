@@ -1,162 +1,229 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CartNova — Shop Smart. Live Better.</title>
-  <meta name="description" content="CartNova is a modern online shopping platform. Shop electronics, fashion, home, books, beauty and sports." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
-</head>
-<body>
-  <div data-navbar></div>
 
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="brand-eyebrow"><span class="logo-mark" style="width:28px;height:28px;font-size:0.75rem">CN</span> CartNova</div>
-      <h1>Shop Smart. Live Better.</h1>
-      <p>Discover curated essentials across electronics, fashion, home, books, beauty, and sports — with secure checkout and student-friendly prices.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="products.html">Shop Now</a>
-        <a class="btn btn-outline" href="products.html?sort=rating">Explore Top Rated</a>
-      </div>
-    </div>
-  </section>
+<div align="center">
 
-  <section class="storefront-strip" aria-label="CartNova shopping benefits">
-    <div class="container storefront-strip-grid">
-      <div><strong>22+</strong><span>Curated products</span></div>
-      <div><strong>8</strong><span>Shopping categories</span></div>
-      <div><strong>₹999+</strong><span>Free delivery eligible</span></div>
-      <div><strong>Easy</strong><span>Returns and order tracking</span></div>
-    </div>
-  </section>
+<h1>🛒 𝑪𝒂𝒓𝒕𝑵𝒐𝒗𝒂</h1>
 
-  <section class="section" id="categories">
-    <div class="container">
-      <h2 class="section-title">Shop by Category</h2>
-      <p class="section-subtitle">Find what you need faster with curated collections.</p>
-      <div class="category-grid" id="categoryGrid"></div>
-    </div>
-  </section>
+<p><i>𝑩𝒖𝒊𝒍𝒕 𝒇𝒐𝒓 𝑺𝒎𝒂𝒓𝒕 𝒂𝒏𝒅 𝑺𝒊𝒎𝒑𝒍𝒆 𝑺𝒉𝒐𝒑𝒑𝒊𝒏𝒈</i></p>
 
-  <section class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Featured Products</h2>
-      <p class="section-subtitle">Handpicked favorites for everyday upgrades.</p>
-      <div class="product-grid" id="featuredGrid"></div>
-    </div>
-  </section>
+</div>
 
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">Trending Now</h2>
-      <p class="section-subtitle">What CartNova shoppers are loving this week.</p>
-      <div class="product-grid" id="trendingGrid"></div>
-    </div>
-  </section>
+<br>
 
-  <section class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Special Offers</h2>
-      <p class="section-subtitle">Limited-time deals designed for smart spending.</p>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <span class="offer-badge">SAVE 20%</span>
-          <h3>Electronics Week</h3>
-          <p>Wireless audio, wearables, and productivity gear at student-ready prices.</p>
-          <a class="btn btn-outline" href="products.html?category=1" style="margin-top:1rem;border-color:#fff;color:#fff">Shop Electronics</a>
-        </article>
-        <article class="feature-card" style="background:linear-gradient(160deg,#5b21b6,#7c3aed)">
-          <span class="offer-badge">FREE DELIVERY</span>
-          <h3>Orders above ₹999</h3>
-          <p>No delivery fee on eligible carts. Fast dispatch across major cities.</p>
-          <a class="btn btn-outline" href="products.html" style="margin-top:1rem;border-color:#fff;color:#fff">Browse Deals</a>
-        </article>
-        <article class="feature-card" style="background:linear-gradient(160deg,#0f766e,#14b8a6)">
-          <span class="offer-badge">NEW ARRIVALS</span>
-          <h3>Home & Living</h3>
-          <p>Refresh your space with comfort-first essentials and clean design picks.</p>
-          <a class="btn btn-outline" href="products.html?category=3" style="margin-top:1rem;border-color:#fff;color:#fff">Shop Home</a>
-        </article>
-        <article class="feature-card" style="background:linear-gradient(160deg,#9a3412,#ea580c)">
-          <span class="offer-badge">BUNDLE & SAVE</span>
-          <h3>Beauty Essentials</h3>
-          <p>Glow-ready kits with transparent pricing and easy returns.</p>
-          <a class="btn btn-outline" href="products.html?category=5" style="margin-top:1rem;border-color:#fff;color:#fff">Shop Beauty</a>
-        </article>
-      </div>
-    </div>
-  </section>
+</div>
+<div align="center">
 
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">Why Choose CartNova</h2>
-      <p class="section-subtitle">Built for trust, speed, and everyday convenience.</p>
-      <div class="why-grid">
-        <article class="why-card">
-          <div class="why-icon">🔒</div>
-          <h3>Secure Payment</h3>
-          <p>Protected checkout flows with no card storage in this demo storefront.</p>
-        </article>
-        <article class="why-card">
-          <div class="why-icon">⚡</div>
-          <h3>Fast Delivery</h3>
-          <p>Reliable dispatch windows so your essentials arrive when you need them.</p>
-        </article>
-        <article class="why-card">
-          <div class="why-icon">↺</div>
-          <h3>Easy Returns</h3>
-          <p>Hassle-free returns policy designed around customer confidence.</p>
-        </article>
-        <article class="why-card">
-          <div class="why-icon">💬</div>
-          <h3>24/7 Support</h3>
-          <p>Friendly help whenever you need product guidance or order support.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=55&duration=1200&pause=500&color=00BFFF&center=true&vCenter=true&width=900&height=100&lines=WELCOME+TO+CARTNOVA;CARTNOVA+%F0%9F%9B%92" alt="Welcome to CartNova Animation" />
 
-  <section class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Customer Reviews</h2>
-      <p class="section-subtitle">Real feedback from CartNova shoppers.</p>
-      <div class="reviews-grid" id="reviewsGrid"></div>
-    </div>
-  </section>
+</div>
+<div align="center">
+  𝑩𝒖𝒊𝒍𝒕 𝒇𝒐𝒓 𝑺𝒎𝒂𝒓𝒕 𝒂𝒏𝒅 𝑺𝒊𝒎𝒑𝒍𝒆 𝑺𝒉𝒐𝒑𝒑𝒊𝒏𝒈
 
-  <section class="section">
-    <div class="container">
-      <div class="newsletter">
-        <div>
-          <h2>Stay in the loop</h2>
-          <p>Get deal drops, new arrivals, and CartNova updates in your inbox.</p>
-        </div>
-        <form class="newsletter-form" id="newsletterForm">
-          <input id="newsletterEmail" type="email" placeholder="Enter your email" required />
-          <button class="btn btn-secondary" type="submit">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
+A modern full-stack e-commerce shopping platform designed to deliver a smooth, secure, and user-friendly shopping experience.
 
-  <div data-footer></div>
+<p>
+  <img src="https://img.shields.io/badge/Project-CartNova-00BFFF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Team-3%20Members-blue?style=for-the-badge" />
+</p>
 
-  <script src="js/data.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/products.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      UI.mountChrome({ active: "home" });
-      HomePage.init();
-    });
-  </script>
-</body>
-</html>
+<p>
+  <a href="https://cartnova-rho.vercel.app/index.html">🌐 Live Website</a> •
+  <a href="https://github.com/ayuzh98/CartNova">💻 GitHub Repository</a>
+</p>
+
+</div>
+
+---
+
+## ✨ About CartNova
+
+CartNova is a full-stack online shopping platform built to provide customers with an intuitive shopping experience.
+
+It includes product discovery, authentication, cart management, wishlist, checkout, order management, and dedicated admin and staff functionality.
+
+## ⚡ Features
+
+| Module | Features |
+|---|---|
+| 👤 Customer | Registration, Login, Profile |
+| 🛍️ Shopping | Products, Search, Filters, Sorting |
+| 🛒 Cart | Add, Remove, Update Quantity |
+| ❤️ Wishlist | Save Favourite Products |
+| ⚖️ Compare | Compare Products |
+| 📦 Orders | Checkout, Order History |
+| ⭐ Reviews | Product Ratings and Reviews |
+| 🛠️ Admin | Dashboard, Products, Categories |
+| 👨‍💼 Staff | Role-Based Management |
+
+## 🧰 Tech Stack
+
+<div align="center">
+
+### Frontend
+
+<img src="https://skillicons.dev/icons?i=html,css,js" />
+
+### Backend
+
+<img src="https://skillicons.dev/icons?i=java,spring,maven" />
+
+### Database & Tools
+
+<img src="https://skillicons.dev/icons?i=mysql,git,github,vscode,idea,postman" />
+
+</div>
+
+## 📂 Project Structure
+
+```text
+CartNova/
+│
+├── frontend/
+│   ├── index.html
+│   ├── products.html
+│   ├── product-details.html
+│   ├── cart.html
+│   ├── checkout.html
+│   ├── order-confirmation.html
+│   ├── order-details.html
+│   ├── orders.html
+│   ├── login.html
+│   ├── register.html
+│   ├── forgot-password.html
+│   ├── profile.html
+│   ├── wishlist.html
+│   ├── compare.html
+│   ├── admin-login.html
+│   ├── staff-login.html
+│   ├── 404.html
+│   ├── admin/
+│   │   ├── dashboard.html
+│   │   ├── orders.html
+│   │   ├── products.html
+│   │   └── users.html
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── responsive.css
+│   │   └── admin.css
+│   ├── js/
+│   │   ├── api.js
+│   │   ├── app.js
+│   │   ├── auth.js
+│   │   ├── cart.js
+│   │   ├── checkout.js
+│   │   ├── data.js
+│   │   ├── features.js
+│   │   ├── orders.js
+│   │   ├── products.js
+│   │   ├── profile.js
+│   │   ├── admin.js
+│   │   └── stage4.js
+│   └── assets/
+│
+├── cartnova-backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/cartnova/
+│   │   │   └── resources/
+│   │   │       ├── application.properties
+│   │   │       ├── application.properties.example
+│   │   │       ├── application-test.properties
+│   │   │       └── db/migration/
+│   │   └── test/
+│   │       ├── java/com/cartnova/
+│   │       └── resources/
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── pom.xml
+│
+└── README.md
+```
+
+## 🔄 How CartNova Works
+
+<div align="center">
+
+```mermaid
+flowchart TD
+    A([🏠 Home Page]) --> B[🛍️ Browse Products]
+    B --> C[📄 Product Details]
+    C --> D{Logged In?}
+    D -->|No| E[🔐 Login / Register]
+    E --> C
+    D -->|Yes| F[🛒 Add to Cart]
+    F --> G[💳 Checkout]
+    G --> H[📦 Place Order]
+    H --> I([✅ Order History])
+```
+
+</div>
+
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/ayuzh98/CartNova.git
+cd CartNova
+```
+
+### 2. Frontend
+
+Open the `frontend` folder using VS Code and run `index.html` with Live Server.
+
+### 3. Backend
+
+Requirements:
+- Java 21
+- Maven
+- MySQL
+
+```bash
+cd cartnova-backend
+mvn clean install
+mvn spring-boot:run
+```
+
+### 4. Database
+
+Create your MySQL database and configure the backend connection using environment variables.
+
+```properties
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+```
+
+Never upload real passwords or secret keys to GitHub.
+
+## 🌐 Live Preview
+
+<div align="center">
+
+<a href="https://cartnova-rho.vercel.app/index.html">
+  <img src="https://img.shields.io/badge/Visit-CartNova%20Website-00BFFF?style=for-the-badge&logo=vercel&logoColor=white" />
+</a>
+
+</div>
+
+## 🚀 Future Enhancements
+
+- Online Payment Gateway
+- Advanced Product Recommendations
+- Real-Time Order Tracking
+- Email Notifications
+- Inventory Analytics
+- Enhanced Security
+- Automated Testing
+
+## 👥 Development Team
+
+Developed collaboratively by a team of three members as a college project.
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00BFFF&center=true&vCenter=true&width=600&lines=Thank+You+for+Visiting+CartNova!;Built+for+Smart+and+Simple+Shopping+%F0%9F%9B%92" />
+
+**Made with ❤️ by Team CartNova**
+
+</div>
