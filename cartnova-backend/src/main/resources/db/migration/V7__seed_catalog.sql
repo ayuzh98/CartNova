@@ -1,0 +1,31 @@
+INSERT INTO categories (name, description, image_url, active) VALUES
+('Electronics', 'Gadgets and devices', 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=80', TRUE),
+('Fashion', 'Style for everyone', 'https://images.unsplash.com/photo-1445205170230-053ca3c95b83?auto=format&fit=crop&w=800&q=80', TRUE),
+('Home & Living', 'Comfort essentials', 'https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=800&q=80', TRUE),
+('Books', 'Learn and unwind', 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80', TRUE),
+('Beauty', 'Self-care picks', 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80', TRUE),
+('Sports', 'Move and play', 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80', TRUE);
+
+INSERT INTO products (name, description, price, discount_price, stock_quantity, image_url, brand, category_id, active) VALUES
+('NovaBuds Pro Wireless Earbuds', 'Immersive sound, active noise cancellation, and 28-hour battery life.', 4999.00, 3999.00, 42, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80', 'CartNova Audio', 1, TRUE),
+('AeroBook 14 Ultrabook', 'Lightweight productivity laptop with vivid display and all-day battery.', 64999.00, 57199.00, 18, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80', 'Aero', 1, TRUE),
+('PulseFit Smartwatch X2', 'Track workouts, heart rate, sleep, and notifications.', 8999.00, 7649.00, 55, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80', 'PulseFit', 1, TRUE),
+('UrbanFlex Denim Jacket', 'Classic denim jacket with a modern slim fit.', 2499.00, 1874.00, 70, 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80', 'UrbanFlex', 2, TRUE),
+('Linen Breeze Summer Shirt', 'Breathable linen blend shirt designed for hot days.', 1499.00, 1229.00, 90, 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80', 'Breeze', 2, TRUE),
+('NovaStride Running Shoes', 'Cushioned running shoes with a responsive sole.', 3499.00, 2729.00, 60, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80', 'NovaStride', 2, TRUE),
+('Ceramic Pour-Over Coffee Set', 'Minimal ceramic dripper and mug set for morning brew.', 1899.00, 1709.00, 35, 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80', 'Hearth', 3, TRUE),
+('CloudSoft Throw Blanket', 'Ultra-soft throw for couches and beds.', 1299.00, 909.00, 80, 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80', 'CloudSoft', 3, TRUE),
+('Nordic Desk Lamp', 'Warm LED desk lamp with adjustable arm.', 2199.00, 1891.00, 40, 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80', 'Nordic', 3, TRUE),
+('Atomic Habits (Paperback)', 'Practical guide to building better habits.', 499.00, 399.00, 120, 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80', 'Penguin', 4, TRUE),
+('Design of Everyday Things', 'A classic on human-centered design and usability.', 699.00, 594.00, 65, 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80', 'Basic Books', 4, TRUE),
+('Deep Work Notebook Set', 'Ruled notebooks with thick paper for planning.', 799.00, 719.00, 75, 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=80', 'CartNova Paper', 4, TRUE),
+('Glow Serum Vitamin C', 'Brightening vitamin C serum for everyday glow.', 999.00, 749.00, 95, 'https://images.unsplash.com/photo-1620916297397-a4a5402a3f6a?auto=format&fit=crop&w=800&q=80', 'GlowLab', 5, TRUE),
+('HydraBoost Moisturizer', 'Lightweight moisturizer with hyaluronic acid.', 849.00, 696.00, 110, 'https://images.unsplash.com/photo-1556228578-0d85b1a4d451?auto=format&fit=crop&w=800&q=80', 'HydraBoost', 5, TRUE),
+('Silk Soft Hair Care Kit', 'Shampoo and conditioner duo for frizz control.', 1599.00, 1279.00, 48, 'https://images.unsplash.com/photo-1522335789203-aabd6323c7b4?auto=format&fit=crop&w=800&q=80', 'Silk Soft', 5, TRUE),
+('ProGrip Yoga Mat', 'Non-slip yoga mat with extra cushioning.', 1299.00, 1091.00, 85, 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=800&q=80', 'ProGrip', 6, TRUE),
+('Adjustable Dumbbell Pair', 'Space-saving adjustable dumbbells for home training.', 4999.00, 4399.00, 30, 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80', 'IronForm', 6, TRUE),
+('TrailReady Hydration Bottle', 'Insulated stainless steel bottle, cold for 24 hours.', 699.00, 629.00, 140, 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80', 'TrailReady', 6, TRUE),
+('NoiseCancel Over-Ear Headphones', 'Premium over-ear headphones with adaptive ANC.', 7999.00, 5759.00, 27, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80', 'CartNova Audio', 1, TRUE),
+('Minimal Leather Crossbody Bag', 'Compact everyday bag in vegan leather.', 2799.00, 2323.00, 52, 'https://images.unsplash.com/photo-1548036328-c165bc401e83?auto=format&fit=crop&w=800&q=80', 'Minimal', 2, TRUE),
+('Essential Oil Diffuser', 'Ultrasonic aroma diffuser with ambient light.', 1599.00, 1263.00, 44, 'https://images.unsplash.com/photo-1602928321679-558a9292150b?auto=format&fit=crop&w=800&q=80', 'Hearth', 3, TRUE),
+('Beginner Strength Training Guide', 'Illustrated beginner guide for safe home workouts.', 399.00, 379.00, 100, 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80', 'CartNova Press', 4, TRUE);

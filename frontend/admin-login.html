@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sign In — CartNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div data-navbar></div>
+  <main class="auth-page">
+    <div class="auth-card auth-card--premium auth-card--admin">
+      <div class="auth-brand-mark" aria-hidden="true">CN</div>
+      <p class="auth-eyebrow">CARTNOVA ADMIN PORTAL</p>
+      <h1>Administrator sign in</h1>
+      <p>Use your authorized administrator account to continue.</p>
+      <form id="loginForm" data-auth-role="ADMIN" novalidate>
+        <div class="auth-message" data-auth-message role="alert" aria-live="polite"></div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="Admin email" aria-describedby="emailError" required />
+          <div class="form-error" id="emailError">Enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-input-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="passwordError" required />
+            <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="form-error" id="passwordError">Please enter your password.</div>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit">Sign in to Admin</button>
+      </form>
+      <p class="auth-footer"><a href="login.html">Customer sign in</a></p>
+      <p class="auth-portal-link">Staff access? <a href="staff-login.html">Staff sign-in information</a></p>
+    </div>
+  </main>
+  <div data-footer></div>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.mountChrome({ active: "login" });
+      AuthPages.initLogin();
+    });
+  </script>
+</body>
+</html>

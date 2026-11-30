@@ -1,0 +1,18 @@
+# Copy values into your environment or a local untracked application-local.properties
+# Do not commit real secrets.
+
+PORT=8080
+
+DB_URL=jdbc:mysql://localhost:3306/cartnova_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=UTC
+DB_USERNAME=root
+DB_PASSWORD=change-me
+
+JWT_SECRET=replace-with-a-long-random-string-of-at-least-32-characters
+JWT_EXPIRATION_MS=86400000
+
+CORS_ORIGINS=http://localhost:5500,http://127.0.0.1:5500,https://cartnova-rho.vercel.app
+
+# Local development bootstrap only. Leave empty in production.
+ADMIN_EMAIL=admin@cartnova.local
+ADMIN_PASSWORD=change-me-local-only
+ADMIN_NAME=CartNova Admin

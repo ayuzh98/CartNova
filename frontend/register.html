@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — CartNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div data-navbar></div>
+
+  <main class="auth-page">
+    <div class="auth-card auth-card--premium">
+      <div class="auth-brand-mark" aria-hidden="true">CN</div>
+      <p class="auth-eyebrow">CUSTOMER ACCOUNT</p>
+      <h1>Create your account</h1>
+      <p>Join CartNova and start shopping smarter.</p>
+      <form id="registerForm" novalidate>
+        <div class="auth-message" data-auth-message role="alert" aria-live="polite"></div>
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" aria-describedby="nameError" required />
+          <div class="form-error" id="nameError">Please enter your full name.</div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="180" placeholder="you@example.com" aria-describedby="emailError" required />
+          <div class="form-error" id="emailError">Enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" maxlength="15" placeholder="10–15 digits" aria-describedby="phoneError" required />
+          <div class="form-error" id="phoneError">Enter a phone number with 10–15 digits.</div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-input-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Create a password" aria-describedby="passwordRequirements passwordError" required />
+            <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="password-guidance" id="passwordRequirements">
+            <p>Use 8–72 characters. This matches CartNova’s current server requirement.</p>
+            <div class="password-strength" aria-hidden="true"><span data-strength-fill></span></div>
+            <output data-strength-label aria-live="polite">Password strength</output>
+          </div>
+          <div class="form-error" id="passwordError">Password must be 8–72 characters.</div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-input-wrap">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="confirmPasswordError" required />
+            <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="form-error" id="confirmPasswordError">Passwords do not match.</div>
+        </div>
+        <div class="form-group terms-group">
+          <label class="checkbox-label" for="termsAccepted">
+            <input id="termsAccepted" name="termsAccepted" type="checkbox" aria-describedby="termsError" required />
+            <span>I agree to CartNova’s terms and conditions.</span>
+          </label>
+          <div class="form-error" id="termsError">Please accept the terms and conditions.</div>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit">Create customer account</button>
+      </form>
+      <p class="auth-footer">
+        Already have an account? <a href="login.html">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <div data-footer></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.mountChrome({ active: "login" });
+      AuthPages.initRegister();
+    });
+  </script>
+</body>
+</html>

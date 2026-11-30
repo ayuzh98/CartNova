@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Access — CartNova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div data-navbar></div>
+  <main class="auth-page">
+    <section class="auth-card auth-card--premium" aria-labelledby="staffAccessTitle">
+      <div class="auth-brand-mark" aria-hidden="true">CN</div>
+      <p class="auth-eyebrow">CARTNOVA STAFF PORTAL</p>
+      <h1 id="staffAccessTitle">Staff sign-in is not available yet</h1>
+      <p>CartNova's authentication service currently supports Customer and Admin roles only. Staff accounts, assigned-order permissions, and a staff dashboard have not been configured, so this page will not accept credentials.</p>
+      <div class="auth-status-note" role="status">
+        An authorized administrator must provision staff access after the backend role and permissions system is implemented.
+      </div>
+      <div class="auth-status-actions">
+        <a class="btn btn-primary" href="login.html">Customer sign in</a>
+        <a class="btn btn-outline" href="admin-login.html">Admin portal</a>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => UI.mountChrome({ active: "login" }));
+  </script>
+</body>
+</html>
