@@ -11,10 +11,10 @@
 </div>
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=55&duration=900&pause=250&color=00BFFF&center=true&vCenter=true&width=900&height=100&lines=CARTNOVA;CARTNOVA+%F0%9F%9B%92;WELCOME+TO+CARTNOVA" alt="CARTNOVA Animation" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=55&duration=1200&pause=500&color=00BFFF&center=true&vCenter=true&width=900&height=100&lines=WELCOME+TO+CARTNOVA;CARTNOVA+%F0%9F%9B%92" alt="Welcome to CartNova Animation" />
 
 </div>
-
+<div align="center">
 ### Built for Smart and Simple Shopping
 
 A modern full-stack e-commerce shopping platform designed to deliver a smooth, secure, and user-friendly shopping experience.
