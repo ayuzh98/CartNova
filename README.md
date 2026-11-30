@@ -84,24 +84,60 @@ CartNova/
 │   ├── product-details.html
 │   ├── cart.html
 │   ├── checkout.html
+│   ├── order-confirmation.html
+│   ├── order-details.html
+│   ├── orders.html
 │   ├── login.html
 │   ├── register.html
+│   ├── forgot-password.html
 │   ├── profile.html
-│   ├── orders.html
 │   ├── wishlist.html
 │   ├── compare.html
+│   ├── admin-login.html
+│   ├── staff-login.html
+│   ├── 404.html
+│   ├── admin/
+│   │   ├── dashboard.html
+│   │   ├── orders.html
+│   │   ├── products.html
+│   │   └── users.html
 │   ├── css/
+│   │   ├── style.css
+│   │   ├── responsive.css
+│   │   └── admin.css
 │   ├── js/
+│   │   ├── api.js
+│   │   ├── app.js
+│   │   ├── auth.js
+│   │   ├── cart.js
+│   │   ├── checkout.js
+│   │   ├── data.js
+│   │   ├── features.js
+│   │   ├── orders.js
+│   │   ├── products.js
+│   │   ├── profile.js
+│   │   ├── admin.js
+│   │   └── stage4.js
 │   └── assets/
 │
 ├── cartnova-backend/
 │   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/cartnova/
+│   │   │   └── resources/
+│   │   │       ├── application.properties
+│   │   │       ├── application.properties.example
+│   │   │       ├── application-test.properties
+│   │   │       └── db/migration/
+│   │   └── test/
+│   │       ├── java/com/cartnova/
+│   │       └── resources/
+│   ├── mvnw
+│   ├── mvnw.cmd
 │   └── pom.xml
 │
 └── README.md
 ```
-
-*Adjust this structure to match the actual repository.*
 
 ## 🔄 How CartNova Works
 
