@@ -409,6 +409,45 @@ h1, h2, h3, h4 {
   color: var(--primary);
 }
 
+.storefront-strip {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.storefront-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.storefront-strip-grid div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 82px;
+  padding: 1.25rem 1.5rem;
+  border-right: 1px solid var(--border);
+}
+
+.storefront-strip-grid div:first-child {
+  padding-left: 0;
+}
+
+.storefront-strip-grid div:last-child {
+  border-right: 0;
+}
+
+.storefront-strip-grid strong {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.storefront-strip-grid span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 /* ---------- Category grid ---------- */
 
 .category-grid {
@@ -2846,4 +2885,23 @@ body {
   body {
     animation: none;
   }
+}
+
+/* CartNova uses a calm, non-animated interface. */
+html {
+  scroll-behavior: auto;
+}
+
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+.motion-reveal,
+.motion-reveal.is-visible {
+  opacity: 1 !important;
+  transform: none !important;
 }

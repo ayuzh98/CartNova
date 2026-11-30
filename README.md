@@ -12,7 +12,7 @@
 </div>
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=55&duration=1200&pause=500&color=00BFFF&center=true&vCenter=true&width=900&height=100&lines=WELCOME+TO+CARTNOVA;CARTNOVA+%F0%9F%9B%92" alt="Welcome to CartNova Animation" />
+<h2>WELCOME TO CARTNOVA</h2>
 
 </div>
 <div align="center">
@@ -222,7 +222,7 @@ Developed collaboratively by a team of three members as a college project.
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00BFFF&center=true&vCenter=true&width=600&lines=Thank+You+for+Visiting+CartNova!;Built+for+Smart+and+Simple+Shopping+%F0%9F%9B%92" />
+**Thank You for Visiting CartNova — Built for Smart and Simple Shopping**
 
 **Made with ❤️ by Team CartNova**
 
