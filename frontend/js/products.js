@@ -29,12 +29,25 @@ const HomePage = {
         <input id="heroSearchInput" type="search" name="q" placeholder="What are you looking for?" required />
         <button class="btn btn-primary" type="submit">Search</button>
       `;
+      const relatedSection = document.createElement("section");
+      relatedSection.className = "hero-related";
+      relatedSection.hidden = true;
+      relatedSection.setAttribute("aria-label", "Explore related products");
+      relatedSection.innerHTML = `
+        <h2>Explore Related Products</h2>
+        <p class="hero-related-status" role="status" aria-live="polite"></p>
+        <div class="hero-related-grid"></div>
+      `;
+      heroSearch.addEventListener("input", () => {
+        this.renderHeroRelatedProducts(heroSearch.querySelector("input").value, relatedSection);
+      });
       const trustChips = document.createElement("div");
       trustChips.className = "hero-trust";
       trustChips.setAttribute("aria-label", "Shopping benefits");
       trustChips.innerHTML = "<span>Free delivery over ₹999</span><span>Easy returns</span><span>Secure checkout</span>";
       heroActions.insertAdjacentElement("afterend", heroSearch);
-      heroSearch.insertAdjacentElement("afterend", trustChips);
+      heroSearch.insertAdjacentElement("afterend", relatedSection);
+      relatedSection.insertAdjacentElement("afterend", trustChips);
     }
 
     if (categoryGrid) {
@@ -103,6 +116,102 @@ const HomePage = {
       message.textContent = "Thanks for subscribing. Watch your inbox for CartNova updates.";
       UI.toast("Subscribed to CartNova updates", "success");
     });
+  },
+
+  renderHeroRelatedProducts(query, section) {
+    const terms = query.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter((term) => term.length > 1);
+    const grid = section.querySelector(".hero-related-grid");
+    const status = section.querySelector(".hero-related-status");
+    if (!terms.length) {
+      section.hidden = true;
+      grid.innerHTML = "";
+      status.textContent = "";
+      return;
+    }
+
+    const scoredProducts = CartNovaData.products.map((product) => {
+      const category = getCategoryById(product.categoryId);
+      const fields = {
+        name: (product.name || "").toLowerCase(),
+        brand: (product.brand || "").toLowerCase(),
+        category: (category?.name || "").toLowerCase(),
+        tags: (product.tags || []).join(" ").toLowerCase(),
+        description: (product.description || "").toLowerCase()
+      };
+      let score = 0;
+      terms.forEach((term) => {
+        if (fields.name.includes(term)) score += 6;
+        if (fields.brand.includes(term)) score += 4;
+        if (fields.category.includes(term)) score += 3;
+        if (fields.tags.includes(term)) score += 3;
+        if (fields.description.includes(term)) score += 1;
+      });
+      if (fields.name.includes(terms.join(" "))) score += 8;
+      return { product, category, score };
+    });
+
+    const categoryScores = new Map();
+    scoredProducts.forEach(({ product, score }) => {
+      if (score > 0) {
+        categoryScores.set(product.categoryId, Math.max(categoryScores.get(product.categoryId) || 0, score));
+      }
+    });
+    const strongestCategoryScore = Math.max(0, ...categoryScores.values());
+    const relatedCategoryIds = new Set(
+      [...categoryScores]
+        .filter(([, score]) => score >= strongestCategoryScore * 0.75)
+        .map(([categoryId]) => categoryId)
+    );
+    const exactNameMatches = new Set(
+      scoredProducts
+        .filter(({ product }) => product.name.toLowerCase().includes(terms.join(" ")))
+        .map(({ product }) => product.id)
+    );
+    const complementaryTypes = {
+      mouse: ["keyboard", "desk mat", "headset", "controller"],
+      keyboard: ["mouse", "desk mat", "headset", "controller"],
+      laptop: ["mouse", "keyboard", "desk stand", "bag"]
+    };
+    const preferredTypes = [...new Set(terms.flatMap((term) => complementaryTypes[term] || []))];
+    const typePreference = (product) => {
+      const index = preferredTypes.findIndex((type) => product.name.toLowerCase().includes(type));
+      return index < 0 ? 0 : (preferredTypes.length - index) * 5;
+    };
+    const candidates = scoredProducts
+      .filter(({ product, score }) =>
+        !exactNameMatches.has(product.id) && (score > 0 || relatedCategoryIds.has(product.categoryId))
+      )
+      .sort((a, b) => {
+        const scoreA = a.score + (relatedCategoryIds.has(a.product.categoryId) ? 4 : 0) + a.product.rating * 0.1 + typePreference(a.product);
+        const scoreB = b.score + (relatedCategoryIds.has(b.product.categoryId) ? 4 : 0) + b.product.rating * 0.1 + typePreference(b.product);
+        return scoreB - scoreA;
+      });
+    const relatedProducts = [];
+    const seenProductTypes = new Set();
+    candidates.forEach((item) => {
+      const brand = (item.product.brand || "").toLowerCase();
+      let name = item.product.name.toLowerCase();
+      if (brand && name.startsWith(`${brand} `)) name = name.slice(brand.length).trim();
+      name = name.replace(/\s+\d+$/, "");
+      if (seenProductTypes.has(name) || relatedProducts.length >= 3) return;
+      seenProductTypes.add(name);
+      relatedProducts.push(item);
+    });
+
+    section.hidden = false;
+    status.textContent = relatedProducts.length
+      ? `${relatedProducts.length} related product${relatedProducts.length === 1 ? "" : "s"}`
+      : "No related products found. Try another search.";
+    grid.innerHTML = relatedProducts.map(({ product, category }) => `
+      <a class="hero-related-card" href="product-details.html?id=${product.id}">
+        <img src="${UI.escapeHTML(product.image)}" alt="" width="56" height="66" loading="lazy" />
+        <span class="hero-related-card-info">
+          <strong>${UI.escapeHTML(product.name)}</strong>
+          <small>${UI.escapeHTML(category?.name || "General")}</small>
+          <span>${formatINR(getFinalPrice(product))}</span>
+        </span>
+      </a>
+    `).join("");
   }
 };
 
@@ -124,6 +233,7 @@ const ProductsPage = {
   },
 
   init() {
+    this.state.page = 1;
     const params = new URLSearchParams(window.location.search);
     this.state.q = params.get("q") || "";
     this.state.categoryId = params.get("category") ? Number(params.get("category")) : null;
@@ -359,14 +469,39 @@ const ProductsPage = {
     UI.bindProductActions(grid);
 
     if (pagination) {
-      pagination.innerHTML = Array.from({ length: totalPages }, (_, i) => {
-        const page = i + 1;
-        return `<button class="${page === this.state.page ? "active" : ""}" data-page="${page}">${page}</button>`;
-      }).join("");
+      const visiblePageCount = Math.min(3, totalPages);
+      const firstVisiblePage = Math.min(
+        Math.max(1, this.state.page - 1),
+        Math.max(1, totalPages - visiblePageCount + 1)
+      );
+      const visiblePages = Array.from(
+        { length: visiblePageCount },
+        (_, index) => firstVisiblePage + index
+      );
+      const showEllipsis = visiblePages[visiblePages.length - 1] < totalPages;
+
+      pagination.innerHTML = [
+        ...visiblePages.map((page) => `
+          <button
+            class="${page === this.state.page ? "active" : ""}"
+            data-page="${page}"
+            ${page === this.state.page ? 'aria-current="page"' : ""}
+          >${page}</button>`),
+        showEllipsis ? '<span class="pagination-ellipsis" aria-hidden="true">...</span>' : "",
+        `<button
+          class="pagination-next"
+          data-page="${this.state.page + 1}"
+          aria-label="Next page"
+          title="Next page"
+          ${this.state.page >= totalPages ? "disabled" : ""}
+        >&gt;</button>`
+      ].join("");
 
       pagination.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
-          this.state.page = Number(btn.dataset.page);
+          const targetPage = Number(btn.dataset.page);
+          if (!Number.isInteger(targetPage) || targetPage < 1 || targetPage > totalPages) return;
+          this.state.page = targetPage;
           this.render();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });

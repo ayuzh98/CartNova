@@ -1,0 +1,14 @@
+# Java / Maven build files
+**/target/
+**/target_test-classes/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Node dependencies
+node_modules/

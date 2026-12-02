@@ -16,6 +16,18 @@
   .nav-links a {
     padding-inline: 0.55rem;
   }
+
+  .navbar .logo {
+    font-size: 1.25rem;
+  }
+
+  .navbar .logo-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 1.1rem;
+  }
+
 }
 
 @media (max-width: 1023px) {
@@ -68,14 +80,29 @@
     width: min(100% - 2rem, var(--container));
   }
 
+  .navbar .logo {
+    font-size: 1.15rem;
+  }
+
+  .navbar .logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .navbar.nav-hidden {
+    transform: translateY(calc(-100% - 3.6rem));
+  }
+
   .nav-search {
     position: absolute;
     z-index: 1002;
     top: calc(100% + 0.4rem);
-    right: 0;
+    right: auto;
     left: 0;
     display: flex;
-    width: 100%;
+    width: calc(min(84vw, 340px) - 2rem);
     max-width: none;
     margin: 0;
   }
@@ -108,16 +135,18 @@
     z-index: 1001;
     top: 0;
     right: auto;
-    bottom: 0;
     left: 0;
     width: min(84vw, 340px);
     height: 100vh;
     height: 100dvh;
-    padding: calc(var(--nav-height) + 1rem) 1rem 1.5rem;
+    padding: calc(var(--nav-height) + 4.25rem) 1rem 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 0;
     border-right: 1px solid var(--border);
     border-radius: 0 20px 20px 0;
     margin: 0;
+    flex-direction: column;
     align-items: stretch;
     gap: 0.35rem;
     background: #fff;
@@ -250,6 +279,10 @@
     width: calc(100% - 1.25rem);
   }
 
+  .nav-search {
+    left: 0.375rem;
+  }
+
   .logo {
     gap: 0.4rem;
     font-size: 1.1rem;
@@ -258,6 +291,13 @@
   .logo-mark {
     width: 34px;
     height: 34px;
+  }
+
+  .navbar .logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1rem;
   }
 
   .icon-btn {
@@ -315,10 +355,6 @@
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
-  }
-
-  .product-media {
-    aspect-ratio: 4 / 5;
   }
 
   .product-body {
@@ -482,12 +518,19 @@
   }
 
   .compare-items {
-    overflow-x: auto;
-    padding-bottom: 0.15rem;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-bottom: 0;
   }
 
   .compare-item {
-    flex: 0 0 auto;
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .compare-item span {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .compare-dialog {
@@ -563,5 +606,37 @@
 
   .auth-status-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 479px) {
+  body:has(.compare-tray:not([hidden])) .nav-links.open {
+    display: grid;
+    height: calc(100dvh - 8rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 0.25rem;
+    padding-bottom: 0;
+  }
+
+  body:has(.compare-tray:not([hidden])) .nav-links.open a {
+    min-height: 44px;
+    justify-content: center;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  body:has(.compare-tray:not([hidden])) .compare-items {
+    flex-wrap: nowrap;
+  }
+
+  body:has(.compare-tray:not([hidden])) .compare-item {
+    flex: 1 1 0;
+    gap: 0.25rem;
+    padding-inline: 0.35rem;
+  }
+
+  body:has(.compare-tray:not([hidden])) .compare-item span {
+    max-width: none;
   }
 }

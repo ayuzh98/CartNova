@@ -184,7 +184,7 @@ const UI = {
             <details class="footer-accordion" open>
               <summary>Contact</summary>
               <div class="footer-links">
-                <a href="mailto:support@cartnova.local">support@cartnova.local</a>
+                <a href="mailto:ayush.25SCSE1180617@galgotiasuniversity.ac.in">ayush.25SCSE1180617@galgotiasuniversity.ac.in</a>
                 <span>Secure checkout</span>
               </div>
             </details>
@@ -212,6 +212,62 @@ const UI = {
         const isOpen = links.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(isOpen));
       });
+    }
+    const navbar = document.querySelector(".navbar");
+    if (navbar) {
+      let previousScrollY = window.scrollY;
+      let scrollDirection = 0;
+      let directionDistance = 0;
+      const directionThreshold = 12;
+
+      const updateScrollState = () => {
+        const currentScrollY = Math.max(0, window.scrollY);
+        navbar.classList.toggle("scrolled", currentScrollY > 8);
+
+        if (currentScrollY <= 8) {
+          navbar.classList.remove("nav-hidden");
+          previousScrollY = currentScrollY;
+          scrollDirection = 0;
+          directionDistance = 0;
+          return;
+        }
+
+        const hasVisibleFocus = navbar.contains(document.activeElement) &&
+          document.activeElement.matches(":focus-visible");
+        if (links?.classList.contains("open") || hasVisibleFocus) {
+          navbar.classList.remove("nav-hidden");
+          previousScrollY = currentScrollY;
+          scrollDirection = 0;
+          directionDistance = 0;
+          return;
+        }
+
+        const delta = currentScrollY - previousScrollY;
+        previousScrollY = currentScrollY;
+        if (delta === 0) return;
+
+        const nextDirection = Math.sign(delta);
+        if (nextDirection !== scrollDirection) {
+          scrollDirection = nextDirection;
+          directionDistance = 0;
+        }
+
+        directionDistance += Math.abs(delta);
+        if (directionDistance >= directionThreshold) {
+          navbar.classList.toggle("nav-hidden", scrollDirection > 0);
+          directionDistance = 0;
+        }
+      };
+
+      updateScrollState();
+      navbar.addEventListener("focusin", (event) => {
+        if (event.target.matches(":focus-visible")) {
+          navbar.classList.remove("nav-hidden");
+          scrollDirection = 0;
+          directionDistance = 0;
+        }
+      });
+      window.addEventListener("scroll", updateScrollState, { passive: true });
     }
     const footerAccordions = document.querySelectorAll(".footer-accordion");
     if (footerAccordions.length) {
@@ -463,3 +519,16 @@ document.addEventListener("DOMContentLoaded", () => {
     image.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23f1f5f9'/%3E%3Cpath d='M140 205h120v90H140z' fill='none' stroke='%2394a3b8' stroke-width='8'/%3E%3Ccircle cx='175' cy='235' r='11' fill='%2394a3b8'/%3E%3Cpath d='m145 280 38-36 25 22 17-15 32 29' fill='none' stroke='%2394a3b8' stroke-width='8'/%3E%3C/svg%3E";
   }, true);
 });
+
+(() => {
+  const appScript = document.currentScript;
+  if (!appScript?.src) return;
+
+  const motionScript = document.createElement("script");
+  motionScript.src = new URL("./motion.js", appScript.src).href;
+  motionScript.async = false;
+  motionScript.addEventListener("error", () => {
+    console.error("CartNova motion enhancement could not load; standard navigation remains enabled.");
+  }, { once: true });
+  document.head.appendChild(motionScript);
+})();

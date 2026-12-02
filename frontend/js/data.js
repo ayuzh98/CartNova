@@ -23,7 +23,7 @@ const CartNovaData = {
       discount: 20,
       rating: 4.6,
       stock: 42,
-      image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/novabuds-pro-wireless-earbuds.jpg",
       description: "Immersive sound, active noise cancellation, and 28-hour battery life in a compact charging case.",
       featured: true,
       trending: true,
@@ -37,7 +37,7 @@ const CartNovaData = {
       discount: 12,
       rating: 4.8,
       stock: 18,
-      image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/aerobook-14-ultrabook.jpg",
       description: "Lightweight productivity laptop with vivid display, fast SSD, and all-day battery.",
       featured: true,
       trending: false,
@@ -51,7 +51,7 @@ const CartNovaData = {
       discount: 15,
       rating: 4.4,
       stock: 55,
-      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/pulsefit-smartwatch-x2.jpg",
       description: "Track workouts, heart rate, sleep, and notifications with a bright AMOLED screen.",
       featured: true,
       trending: true,
@@ -65,7 +65,7 @@ const CartNovaData = {
       discount: 25,
       rating: 4.3,
       stock: 70,
-      image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/urbanflex-denim-jacket.jpg",
       description: "Classic denim jacket with a modern slim fit. Soft wash and durable stitching.",
       featured: false,
       trending: true,
@@ -79,7 +79,7 @@ const CartNovaData = {
       discount: 18,
       rating: 4.5,
       stock: 90,
-      image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/linen-breeze-summer-shirt.jpg",
       description: "Breathable linen blend shirt designed for hot days and easy layering.",
       featured: true,
       trending: false,
@@ -93,7 +93,7 @@ const CartNovaData = {
       discount: 22,
       rating: 4.7,
       stock: 60,
-      image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/novastride-running-shoes.jpg",
       description: "Cushioned running shoes with responsive sole and breathable mesh upper.",
       featured: true,
       trending: true,
@@ -107,7 +107,7 @@ const CartNovaData = {
       discount: 10,
       rating: 4.6,
       stock: 35,
-      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/ceramic-pour-over-coffee-set.jpg",
       description: "Minimal ceramic dripper and mug set for a calm morning brew ritual.",
       featured: false,
       trending: true,
@@ -121,7 +121,7 @@ const CartNovaData = {
       discount: 30,
       rating: 4.4,
       stock: 80,
-      image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/cloudsoft-throw-blanket.jpg",
       description: "Ultra-soft throw for couches and beds. Machine washable and lint-resistant.",
       featured: true,
       trending: false,
@@ -135,7 +135,7 @@ const CartNovaData = {
       discount: 14,
       rating: 4.5,
       stock: 40,
-      image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/nordic-desk-lamp.jpg",
       description: "Warm LED desk lamp with adjustable arm and matte finish.",
       featured: false,
       trending: true,
@@ -275,7 +275,7 @@ const CartNovaData = {
       discount: 28,
       rating: 4.7,
       stock: 27,
-      image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/noisecancel-over-ear-headphones.jpg",
       description: "Premium over-ear headphones with deep bass and adaptive noise cancelling.",
       featured: true,
       trending: true,
@@ -289,7 +289,7 @@ const CartNovaData = {
       discount: 17,
       rating: 4.3,
       stock: 52,
-      image: "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/minimal-leather-crossbody-bag.jpg",
       description: "Compact everyday bag in genuine vegan leather with adjustable strap.",
       featured: false,
       trending: true,
@@ -303,7 +303,7 @@ const CartNovaData = {
       discount: 21,
       rating: 4.4,
       stock: 44,
-      image: "https://images.unsplash.com/photo-1602928321679-558a9292150b?auto=format&fit=crop&w=800&q=80",
+      image: "product-images/essential-oil-diffuser.jpg",
       description: "Ultrasonic aroma diffuser with soft ambient light and auto shut-off.",
       featured: true,
       trending: false,
@@ -382,63 +382,65 @@ const categoryTags = {
   8: ["gaming", "gaming setup", "entertainment"]
 };
 const imageUrl = (photoId) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=800&q=80`;
+  photoId.startsWith("product-images/")
+    ? photoId
+    : `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=800&q=80`;
 const additionalCatalogRows = [
-  [1, "Aether One 5G", "Aether", 54999, 14, 4.7, 34, "photo-1511707171634-5f897ff02aa9", "A vivid AMOLED display, all-day battery, and a crisp triple-camera system in a slim 5G phone.", 842, true, true],
-  [1, "PixelSpring 9", "PixelSpring", 42999, 10, 4.6, 28, "photo-1592750475338-74b7b21085ab", "Capture natural detail with intelligent image processing, clean software, and dependable fast charging.", 615, true, true],
-  [1, "NovaCore S Ultra", "NovaCore", 78999, 18, 4.8, 16, "photo-1512499617640-c74ae3a79d37", "A premium 120Hz display, powerful processor, and versatile cameras built for demanding days.", 492, true, false],
-  [1, "Orbit Edge 5G", "Orbit", 31999, 12, 4.4, 42, "photo-1605236453806-6ff36851218e", "Lightweight 5G performance with a bright screen, stereo sound, and a long-lasting battery.", 378, false, true],
-  [1, "Zenith Flip Lite", "Zenith", 69999, 8, 4.5, 11, "photo-1610945265064-0e34e5519bbf", "A compact foldable design with a useful cover screen and pocket-friendly portability.", 226, true, false],
-  [1, "Mira 12 Pro", "Mira", 38999, 16, 4.6, 25, "photo-1598327105666-5b89351aff97", "A sharp portrait camera and smooth high-refresh display make everyday moments look their best.", 591, false, true],
-  [1, "Terra Max 5G", "Terra", 27999, 20, 4.3, 51, "photo-1592899677977-9c10ca588bbd", "A sturdy everyday phone with 5G connectivity, ample storage, and a bright outdoor display.", 314, false, false],
-  [1, "Lumen Pro Compact", "Lumen", 45999, 11, 4.5, 19, "photo-1526170375885-4d8ecf77b99f", "Flagship-inspired imaging and smooth performance in a comfortable one-hand size.", 437, true, true],
-  [1, "Aether One Lite", "Aether", 19999, 15, 4.2, 63, "photo-1580910051074-3eb694886505", "A responsive, reliable phone with a generous screen and storage for daily essentials.", 288, false, false],
-  [1, "Orbit Note 5G", "Orbit", 23999, 9, 4.3, 47, "photo-1585386959984-a4155224a1ad", "A large display, versatile camera, and fast 5G connection for work and entertainment.", 352, false, true],
+  [1, "Aether One 5G", "Aether", 54999, 14, 4.7, 34, "product-images/aether-one-5g.jpg", "A vivid AMOLED display, all-day battery, and a crisp triple-camera system in a slim 5G phone.", 842, true, true],
+  [1, "PixelSpring 9", "PixelSpring", 42999, 10, 4.6, 28, "product-images/pixelspring-9.jpg", "Capture natural detail with intelligent image processing, clean software, and dependable fast charging.", 615, true, true],
+  [1, "NovaCore S Ultra", "NovaCore", 78999, 18, 4.8, 16, "product-images/novacore-s-ultra.jpg", "A premium 120Hz display, powerful processor, and versatile cameras built for demanding days.", 492, true, false],
+  [1, "Orbit Edge 5G", "Orbit", 31999, 12, 4.4, 42, "product-images/orbit-edge-5g.jpg", "Lightweight 5G performance with a bright screen, stereo sound, and a long-lasting battery.", 378, false, true],
+  [1, "Zenith Flip Lite", "Zenith", 69999, 8, 4.5, 11, "product-images/zenith-flip-lite.jpg", "A compact foldable design with a useful cover screen and pocket-friendly portability.", 226, true, false],
+  [1, "Mira 12 Pro", "Mira", 38999, 16, 4.6, 25, "product-images/mira-12-pro.jpg", "A sharp portrait camera and smooth high-refresh display make everyday moments look their best.", 591, false, true],
+  [1, "Terra Max 5G", "Terra", 27999, 20, 4.3, 51, "product-images/terra-max-5g.jpg", "A sturdy everyday phone with 5G connectivity, ample storage, and a bright outdoor display.", 314, false, false],
+  [1, "Lumen Pro Compact", "Lumen", 45999, 11, 4.5, 19, "product-images/lumen-pro-compact.jpg", "Flagship-inspired imaging and smooth performance in a comfortable one-hand size.", 437, true, true],
+  [1, "Aether One Lite", "Aether", 19999, 15, 4.2, 63, "product-images/aether-one-lite.jpg", "A responsive, reliable phone with a generous screen and storage for daily essentials.", 288, false, false],
+  [1, "Orbit Note 5G", "Orbit", 23999, 9, 4.3, 47, "product-images/orbit-note-5g.jpg", "A large display, versatile camera, and fast 5G connection for work and entertainment.", 352, false, true],
 
-  [2, "AeroBook Air 13", "Aero", 74999, 12, 4.8, 17, "photo-1496181133206-80ce9b88a853", "A light aluminum notebook with a bright 13-inch display and quiet all-day productivity.", 568, true, true],
-  [2, "AeroBook Studio 16", "Aero", 119999, 10, 4.7, 9, "photo-1498050108023-c5249f4df085", "A color-accurate screen and fast graphics make creative work feel effortless.", 318, true, false],
-  [2, "ByteCraft Swift 14", "ByteCraft", 58999, 15, 4.5, 24, "photo-1588872657578-7efd1f1555ed", "A portable 14-inch workhorse with a responsive keyboard and quick solid-state storage.", 406, false, true],
-  [2, "Northstar Flex 2-in-1", "Northstar", 82999, 13, 4.6, 13, "photo-1593642632823-8f785ba67e45", "Switch from laptop to tablet with a flexible hinge, touch display, and pen support.", 291, true, false],
-  [2, "PixelForge Creator 15", "PixelForge", 139999, 8, 4.8, 7, "photo-1525547719571-a2d4ac8945e2", "Built for demanding edits with a high-resolution panel, ample memory, and discrete graphics.", 173, true, true],
-  [2, "AeroBook Go 14", "Aero", 46999, 18, 4.4, 31, "photo-1517336714731-489689fd1ca8", "A dependable everyday laptop with a comfortable keyboard and slim carry-friendly profile.", 522, false, false],
-  [2, "Summit Pro 15", "Summit", 94999, 11, 4.7, 12, "photo-1587202372775-e229f172b9d7", "A fast multi-tasking laptop with a roomy display and efficient cooling for long sessions.", 248, true, true],
+  [2, "AeroBook Air 13", "Aero", 74999, 12, 4.8, 17, "product-images/aerobook-air-13.jpg", "A light aluminum notebook with a bright 13-inch display and quiet all-day productivity.", 568, true, true],
+  [2, "AeroBook Studio 16", "Aero", 119999, 10, 4.7, 9, "product-images/aerobook-studio-16.jpg", "A color-accurate screen and fast graphics make creative work feel effortless.", 318, true, false],
+  [2, "ByteCraft Swift 14", "ByteCraft", 58999, 15, 4.5, 24, "product-images/bytecraft-swift-14.jpg", "A portable 14-inch workhorse with a responsive keyboard and quick solid-state storage.", 406, false, true],
+  [2, "Northstar Flex 2-in-1", "Northstar", 82999, 13, 4.6, 13, "product-images/northstar-flex-2-in-1.jpg", "Switch from laptop to tablet with a flexible hinge, touch display, and pen support.", 291, true, false],
+  [2, "PixelForge Creator 15", "PixelForge", 139999, 8, 4.8, 7, "product-images/pixelforge-creator-15.jpg", "Built for demanding edits with a high-resolution panel, ample memory, and discrete graphics.", 173, true, true],
+  [2, "AeroBook Go 14", "Aero", 46999, 18, 4.4, 31, "product-images/aerobook-go-14.jpg", "A dependable everyday laptop with a comfortable keyboard and slim carry-friendly profile.", 522, false, false],
+  [2, "Summit Pro 15", "Summit", 94999, 11, 4.7, 12, "product-images/summit-pro-15.jpg", "A fast multi-tasking laptop with a roomy display and efficient cooling for long sessions.", 248, true, true],
 
-  [3, "SonicArc Studio Headphones", "SonicArc", 11999, 20, 4.7, 30, "photo-1590658268037-6bf12165a8df", "Detailed wireless audio, plush ear cushions, and adaptive noise reduction for focused listening.", 903, true, true],
-  [3, "SoundCurrent Mini Speaker", "SoundCurrent", 4999, 15, 4.5, 46, "photo-1505740420928-5e560c06d30e", "Room-filling sound in a compact portable speaker with a durable splash-resistant shell.", 681, false, true],
-  [3, "EchoLoop Sport Buds", "EchoLoop", 3999, 18, 4.4, 58, "photo-1484704849700-f032a568e944", "Secure-fit earbuds with clear calls, sweat resistance, and a charging case made for commutes.", 514, true, false],
-  [3, "SonicArc OpenFit", "SonicArc", 6999, 12, 4.6, 27, "photo-1546435770-a3e426bf472b", "Open-ear comfort keeps you aware of your surroundings while balanced audio keeps you moving.", 377, false, true],
-  [3, "StudioWave USB Microphone", "StudioWave", 8499, 17, 4.5, 22, "photo-1487215078519-e21cc028cb29", "A plug-and-play microphone with warm voice pickup for calls, streams, and home recordings.", 205, true, false],
-  [3, "BeatBridge Wireless Headset", "BeatBridge", 5999, 14, 4.3, 39, "photo-1599669454699-248893623440", "A comfortable over-ear fit, fold-flat frame, and easy controls for music on the move.", 439, false, true],
+  [3, "SonicArc Studio Headphones", "SonicArc", 11999, 20, 4.7, 30, "product-images/sonicarc-studio-headphones.jpg", "Detailed wireless audio, plush ear cushions, and adaptive noise reduction for focused listening.", 903, true, true],
+  [3, "SoundCurrent Mini Speaker", "SoundCurrent", 4999, 15, 4.5, 46, "product-images/soundcurrent-mini-speaker.jpg", "Room-filling sound in a compact portable speaker with a durable splash-resistant shell.", 681, false, true],
+  [3, "EchoLoop Sport Buds", "EchoLoop", 3999, 18, 4.4, 58, "product-images/echoloop-sport-buds.jpg", "Secure-fit earbuds with clear calls, sweat resistance, and a charging case made for commutes.", 514, true, false],
+  [3, "SonicArc OpenFit", "SonicArc", 6999, 12, 4.6, 27, "product-images/sonicarc-openfit.jpg", "Open-ear comfort keeps you aware of your surroundings while balanced audio keeps you moving.", 377, false, true],
+  [3, "StudioWave USB Microphone", "StudioWave", 8499, 17, 4.5, 22, "product-images/studiowave-usb-microphone.jpg", "A plug-and-play microphone with warm voice pickup for calls, streams, and home recordings.", 205, true, false],
+  [3, "BeatBridge Wireless Headset", "BeatBridge", 5999, 14, 4.3, 39, "product-images/beatbridge-wireless-headset.jpg", "A comfortable over-ear fit, fold-flat frame, and easy controls for music on the move.", 439, false, true],
 
-  [4, "PulseFit Active 4", "PulseFit", 12999, 16, 4.6, 31, "photo-1523275335684-37898b6baf30", "Track workouts, recovery, and notifications with a bright always-ready display.", 711, true, true],
-  [4, "Tempo Watch S", "Tempo", 8999, 12, 4.4, 43, "photo-1524805444758-089113d48a6d", "A lightweight smartwatch with helpful health trends and a comfortable day-to-night strap.", 489, false, true],
-  [4, "PulseFit Luxe", "PulseFit", 16999, 10, 4.7, 18, "photo-1523275335684-37898b6baf30", "Premium materials meet accurate fitness tracking and a crisp, easy-to-read screen.", 358, true, false],
-  [4, "Orbit Kids Watch", "Orbit", 5999, 15, 4.3, 26, "photo-1524805444758-089113d48a6d", "A simple, durable watch with activity goals and family-friendly daily reminders.", 263, false, false],
-  [4, "Northstar Run GPS", "Northstar", 14999, 11, 4.6, 14, "photo-1523275335684-37898b6baf30", "Route tracking, pacing insights, and long battery life for focused training.", 304, true, true],
+  [4, "PulseFit Active 4", "PulseFit", 12999, 16, 4.6, 31, "product-images/pulsefit-active-4.jpg", "Track workouts, recovery, and notifications with a bright always-ready display.", 711, true, true],
+  [4, "Tempo Watch S", "Tempo", 8999, 12, 4.4, 43, "product-images/tempo-watch-s.jpg", "A lightweight smartwatch with helpful health trends and a comfortable day-to-night strap.", 489, false, true],
+  [4, "PulseFit Luxe", "PulseFit", 16999, 10, 4.7, 18, "product-images/pulsefit-luxe.jpg", "Premium materials meet accurate fitness tracking and a crisp, easy-to-read screen.", 358, true, false],
+  [4, "Orbit Kids Watch", "Orbit", 5999, 15, 4.3, 26, "product-images/orbit-kids-watch.jpg", "A simple, durable watch with activity goals and family-friendly daily reminders.", 263, false, false],
+  [4, "Northstar Run GPS", "Northstar", 14999, 11, 4.6, 14, "product-images/northstar-run-gps.jpg", "Route tracking, pacing insights, and long battery life for focused training.", 304, true, true],
 
-  [5, "Linen Coast Overshirt", "Thread & Co.", 3299, 20, 4.5, 40, "photo-1515886657613-9f3515b0c78f", "An easy layering piece in breathable linen-blend fabric with a relaxed modern cut.", 369, true, true],
-  [5, "Everyday Classic Sneakers", "NovaStride", 4299, 18, 4.6, 33, "photo-1529139574466-a303027c1d8b", "Cushioned everyday sneakers with a clean silhouette and versatile neutral finish.", 588, false, true],
-  [5, "Studio Knit Polo", "UrbanFlex", 2199, 15, 4.3, 61, "photo-1551028719-00167b16eac5", "Soft textured cotton knit and a neat collar bring a smart-casual feel to your daily rotation.", 244, false, false],
-  [5, "Weekend Carryall Tote", "UrbanCraft", 1899, 10, 4.4, 52, "photo-1551232864-3f0890e580d9", "A roomy, sturdy tote with an inner pocket for errands, travel, and everyday carry.", 417, true, false],
+  [5, "Linen Coast Overshirt", "Thread & Co.", 3299, 20, 4.5, 40, "product-images/linen-coast-overshirt.jpg", "An easy layering piece in breathable linen-blend fabric with a relaxed modern cut.", 369, true, true],
+  [5, "Everyday Classic Sneakers", "NovaStride", 4299, 18, 4.6, 33, "product-images/everyday-classic-sneakers.jpg", "Cushioned everyday sneakers with a clean silhouette and versatile neutral finish.", 588, false, true],
+  [5, "Studio Knit Polo", "UrbanFlex", 2199, 15, 4.3, 61, "product-images/studio-knit-polo.jpg", "Soft textured cotton knit and a neat collar bring a smart-casual feel to your daily rotation.", 244, false, false],
+  [5, "Weekend Carryall Tote", "UrbanCraft", 1899, 10, 4.4, 52, "product-images/weekend-carryall-tote.jpg", "A roomy, sturdy tote with an inner pocket for errands, travel, and everyday carry.", 417, true, false],
 
-  [6, "CloudRest Duvet Set", "CozyNest", 5499, 18, 4.7, 21, "photo-1493663284031-b7e3aefcae8e", "A soft, breathable bedding set in a calm neutral palette for a more restful bedroom.", 503, true, true],
-  [6, "Arc Table Lamp", "Nordic Living", 2799, 12, 4.5, 38, "photo-1584100936595-c0654b55a2e2", "Warm dimmable light and a minimal profile make this lamp an easy bedside companion.", 322, false, true],
-  [6, "Morrow Ceramic Vase Set", "Clay & Co.", 2199, 15, 4.4, 29, "photo-1507473885765-e6ed057f782c", "Two hand-finished ceramic vases add a subtle, sculptural detail to shelves and tables.", 191, true, false],
-  [6, "SoftForm Lounge Throw", "CozyNest", 1699, 20, 4.6, 56, "photo-1514432324607-a09d9b4aefdd", "A cozy woven throw with a soft hand feel for slow evenings and cool mornings.", 458, false, false],
+  [6, "CloudRest Duvet Set", "CozyNest", 5499, 18, 4.7, 21, "product-images/cloudrest-duvet-set.jpg", "A soft, breathable bedding set in a calm neutral palette for a more restful bedroom.", 503, true, true],
+  [6, "Arc Table Lamp", "Nordic Living", 2799, 12, 4.5, 38, "product-images/arc-table-lamp.jpg", "Warm dimmable light and a minimal profile make this lamp an easy bedside companion.", 322, false, true],
+  [6, "Morrow Ceramic Vase Set", "Clay & Co.", 2199, 15, 4.4, 29, "product-images/morrow-ceramic-vase-set.jpg", "Two hand-finished ceramic vases add a subtle, sculptural detail to shelves and tables.", 191, true, false],
+  [6, "SoftForm Lounge Throw", "CozyNest", 1699, 20, 4.6, 56, "product-images/softform-lounge-throw.jpg", "A cozy woven throw with a soft hand feel for slow evenings and cool mornings.", 458, false, false],
 
-  [7, "Field Notes Leather Journal", "Paperfolk", 1299, 10, 4.6, 71, "photo-1544816155-12df9643f363", "A refillable notebook with smooth paper, a durable cover, and a pen loop for daily notes.", 627, true, true],
-  [7, "Daylight Polarized Sunglasses", "Sunward", 2499, 15, 4.4, 36, "photo-1517841905240-472988babdf9", "Lightweight frames with polarized lenses for comfortable everyday sun protection.", 309, false, true],
-  [7, "Nomad Travel Organizer", "UrbanCraft", 1799, 12, 4.5, 47, "photo-1494438639946-1ebd1d20bf85", "Keep chargers, documents, and small essentials neatly together on every trip.", 281, false, false],
-  [7, "SonicArc Carry Case", "SonicArc", 999, 10, 4.3, 82, "photo-1583394838336-acd977736f90", "A compact protective case with a soft lining for earbuds and other small essentials.", 146, true, false],
-  [7, "FrameWorks Desk Stand", "FrameWorks", 1499, 18, 4.5, 44, "photo-1526170375885-4d8ecf77b99f", "A sturdy adjustable stand keeps your phone or tablet at a comfortable viewing angle.", 238, false, true],
-  [7, "Summit Insulated Bottle", "Summit", 1199, 15, 4.6, 63, "photo-1553062407-98eeb64c6a62", "Double-wall insulation and a leak-resistant lid make this bottle ready for busy days.", 512, true, false],
+  [7, "Field Notes Leather Journal", "Paperfolk", 1299, 10, 4.6, 71, "product-images/field-notes-leather-journal.jpg", "A refillable notebook with smooth paper, a durable cover, and a pen loop for daily notes.", 627, true, true],
+  [7, "Daylight Polarized Sunglasses", "Sunward", 2499, 15, 4.4, 36, "product-images/daylight-polarized-sunglasses.jpg", "Lightweight frames with polarized lenses for comfortable everyday sun protection.", 309, false, true],
+  [7, "Nomad Travel Organizer", "UrbanCraft", 1799, 12, 4.5, 47, "product-images/nomad-travel-organizer.jpg", "Keep chargers, documents, and small essentials neatly together on every trip.", 281, false, false],
+  [7, "SonicArc Carry Case", "SonicArc", 999, 10, 4.3, 82, "product-images/sonicarc-carry-case.jpg", "A compact protective case with a soft lining for earbuds and other small essentials.", 146, true, false],
+  [7, "FrameWorks Desk Stand", "FrameWorks", 1499, 18, 4.5, 44, "product-images/frameworks-desk-stand.jpg", "A sturdy adjustable stand keeps your phone or tablet at a comfortable viewing angle.", 238, false, true],
+  [7, "Summit Insulated Bottle", "Summit", 1199, 15, 4.6, 63, "product-images/summit-insulated-bottle.jpg", "Double-wall insulation and a leak-resistant lid make this bottle ready for busy days.", 512, true, false],
 
-  [8, "PixelForge Wireless Controller", "PixelForge", 5499, 15, 4.7, 25, "photo-1593305841991-05c297ba4575", "Responsive wireless controls, textured grips, and broad compatibility for long play sessions.", 492, true, true],
-  [8, "ArcadeOne Mechanical Keyboard", "ArcadeOne", 6999, 12, 4.6, 20, "photo-1593508512255-86ab42a8e620", "Tactile switches, customizable lighting, and a compact layout built for precision.", 365, true, false],
-  [8, "PixelForge Gaming Mouse", "PixelForge", 3499, 18, 4.5, 38, "photo-1612287230202-1ff1d85d1bdf", "A balanced, lightweight mouse with responsive tracking and programmable side buttons.", 531, false, true],
-  [8, "Northstar Gaming Headset", "Northstar", 7999, 14, 4.5, 17, "photo-1592840496694-26d035b52b48", "Clear team chat and immersive audio in a cushioned headset with a flip-to-mute mic.", 289, true, false],
-  [8, "ArcadeOne Stream Deck Mini", "ArcadeOne", 8999, 10, 4.4, 12, "photo-1598550476439-6847785fcea6", "One-touch shortcuts make streaming, recording, and launching favorite apps effortless.", 154, false, true],
-  [8, "PixelForge Desk Mat XL", "PixelForge", 1999, 20, 4.6, 57, "photo-1580327344181-c1163234e5a0", "A smooth extended surface with a stitched edge for a tidy, comfortable gaming setup.", 318, false, false]
+  [8, "PixelForge Wireless Controller", "PixelForge", 5499, 15, 4.7, 25, "product-images/pixelforge-wireless-controller.jpg", "Responsive wireless controls, textured grips, and broad compatibility for long play sessions.", 492, true, true],
+  [8, "ArcadeOne Mechanical Keyboard", "ArcadeOne", 6999, 12, 4.6, 20, "product-images/arcadeone-mechanical-keyboard.jpg", "Tactile switches, customizable lighting, and a compact layout built for precision.", 365, true, false],
+  [8, "PixelForge Gaming Mouse", "PixelForge", 3499, 18, 4.5, 38, "product-images/pixelforge-gaming-mouse.jpg", "A balanced, lightweight mouse with responsive tracking and programmable side buttons.", 531, false, true],
+  [8, "Northstar Gaming Headset", "Northstar", 7999, 14, 4.5, 17, "product-images/northstar-gaming-headset.jpg", "Clear team chat and immersive audio in a cushioned headset with a flip-to-mute mic.", 289, true, false],
+  [8, "ArcadeOne Stream Deck Mini", "ArcadeOne", 8999, 10, 4.4, 12, "product-images/arcadeone-stream-deck-mini.jpg", "One-touch shortcuts make streaming, recording, and launching favorite apps effortless.", 154, false, true],
+  [8, "PixelForge Desk Mat XL", "PixelForge", 1999, 20, 4.6, 57, "product-images/pixelforge-desk-mat-xl.jpg", "A smooth extended surface with a stitched edge for a tidy, comfortable gaming setup.", 318, false, false]
 ];
 
 CartNovaData.legacyCategories = [
@@ -462,11 +464,7 @@ CartNovaData.products = originalCatalog
   .map((product) => ({
     ...product,
     categoryId: retainedCategoryIds[product.id],
-    image: product.id === 20
-      ? imageUrl("photo-1551232864-3f0890e580d9")
-      : product.id === 21
-        ? imageUrl("photo-1493663284031-b7e3aefcae8e")
-        : product.image,
+    image: product.image,
     brand: retainedBrands[product.id],
     originalPrice: product.price,
     reviewCount: Math.floor(product.rating * 17),
@@ -529,13 +527,10 @@ const expandedImages = {
   8: ["photo-1593305841991-05c297ba4575", "photo-1593508512255-86ab42a8e620", "photo-1612287230202-1ff1d85d1bdf"]
 };
 
-while (CartNovaData.products.length < 240) {
-  const sequence = CartNovaData.products.length;
-  const nextId = Math.max(...CartNovaData.products.map((product) => product.id)) + 1;
-  const categoryId = (sequence % 8) + 1;
-  const variant = Math.floor(sequence / 8);
-  const nameOption = expandedNames[categoryId][variant % expandedNames[categoryId].length];
+let nextExpandedProductId = Math.max(...CartNovaData.products.map((product) => product.id)) + 1;
+const addExpandedProduct = (categoryId, sequence, variant) => {
   const brand = expandedBrands[categoryId][variant % expandedBrands[categoryId].length];
+  const nameOption = expandedNames[categoryId][variant % expandedNames[categoryId].length];
   const photoId = expandedImages[categoryId][variant % expandedImages[categoryId].length];
   const price = 799 + ((sequence * 1379) % 62000);
   const discount = 5 + ((sequence * 3) % 26);
@@ -544,7 +539,7 @@ while (CartNovaData.products.length < 240) {
   const reviewCount = 12 + ((sequence * 19) % 480);
 
   CartNovaData.products.push({
-    id: nextId,
+    id: nextExpandedProductId++,
     categoryId,
     name: `${brand} ${nameOption} ${100 + variant}`,
     brand,
@@ -563,7 +558,21 @@ while (CartNovaData.products.length < 240) {
     popularity: reviewCount * rating,
     createdAt: `2026-${String(1 + (sequence % 11)).padStart(2, "0")}-${String(1 + (sequence % 28)).padStart(2, "0")}`
   });
+};
+
+while (CartNovaData.products.length < 240) {
+  const sequence = CartNovaData.products.length;
+  const categoryId = (sequence % 8) + 1;
+  const variant = Math.floor(sequence / 8);
+  addExpandedProduct(categoryId, sequence, variant);
 }
+
+CartNovaData.categories.forEach((category) => {
+  for (let index = 0; index < 150; index += 1) {
+    const sequence = CartNovaData.products.length;
+    addExpandedProduct(category.id, sequence, 1000 + index);
+  }
+});
 
 function getCategoryById(id) {
   return CartNovaData.categories.find((c) => c.id === Number(id)) ||
